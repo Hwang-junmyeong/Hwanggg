@@ -1226,7 +1226,63 @@
             .mx-list .mx-item .t { font-size: .9rem; }
         }
 
-    </style>
+    
+        /* ===== v-endo · 기계팔 히어로 + 반짝임 ===== */
+        #sky-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+        .np-hero.ga-hero {
+            position: relative; overflow: hidden; isolation: isolate;
+            border: 1px solid rgba(120,160,255,.18); border-radius: 26px;
+            padding: 64px 48px 46px; margin-bottom: 44px; min-height: 520px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            background:
+                radial-gradient(60% 70% at 50% 0%, #1550b8 0%, rgba(13,52,130,.85) 38%, rgba(6,22,62,.95) 75%),
+                linear-gradient(180deg, #0a2a6e, #051537);
+            box-shadow: 0 30px 80px rgba(3,10,40,.55), inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        .ga-hero::before {   /* 옅은 격자 */
+            content: ""; position: absolute; inset: 0; z-index: -3; pointer-events: none;
+            background-image: linear-gradient(rgba(150,190,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(150,190,255,.07) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(80% 80% at 50% 40%, #000 30%, transparent 80%); mask-image: radial-gradient(80% 80% at 50% 40%, #000 30%, transparent 80%);
+        }
+        .ga-hero::after {    /* 가운데 글씨가 잘 보이도록 어둡게 */
+            content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+            background:
+                radial-gradient(42% 52% at 50% 52%, rgba(4,14,44,.82) 0%, rgba(4,14,44,.55) 60%, transparent 100%),
+                linear-gradient(180deg, transparent 70%, rgba(4,12,36,.55) 100%);
+        }
+        .ga-art { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+        .ga-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .ga-arm { position: absolute; bottom: -190px; width: 350px; height: 747px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+        .ga-arm .ga-svg { width: 100%; height: 100%; display: block; }
+        .ga-arm.l { left: -100px; transform: rotate(21deg);  transform-origin: 50% 100%; animation: ga-in-l 1.4s cubic-bezier(.2,.8,.2,1) both; }
+        .ga-arm.r { right: -100px; transform: rotate(-21deg) scaleX(-1); transform-origin: 50% 100%; animation: ga-in-r 1.4s cubic-bezier(.2,.8,.2,1) .15s both; }
+        @keyframes ga-in-l { from { transform: translate(-60px, 80px) rotate(34deg); opacity: 0; } to { transform: rotate(21deg); } }
+        @keyframes ga-in-r { from { transform: translate(60px, 80px) rotate(-34deg) scaleX(-1); opacity: 0; } to { transform: rotate(-21deg) scaleX(-1); } }
+        .ga-hero > *:not(.ga-art) { position: relative; z-index: 1; }
+        .ga-hero h1 { font-size: 3rem !important; text-shadow: 0 4px 28px rgba(0,0,0,.6); }
+        .ga-hero .np-role { font-size: 1.15rem; }
+        .ga-hero .np-lead { max-width: none; margin: 18px auto 0; color: #e6edff; font-size: 1.04rem; line-height: 1.85; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+        .ga-hero .np-lead .ln { display: block; white-space: nowrap; }
+        .ga-hero .np-nav { justify-content: center; margin-top: 26px; }
+        @media (max-width: 1180px) {
+            .ga-hero .np-lead { font-size: .98rem; }
+            .ga-arm { width: 280px; height: 597px; bottom: -160px; }
+        }
+        @media (max-width: 1020px) {
+            .ga-hero .np-lead .ln { white-space: normal; }
+            .ga-arm { opacity: .6; }
+        }
+        @media (max-width: 700px) {
+            .np-hero.ga-hero { padding: 44px 20px 32px; min-height: 0; border-radius: 18px; }
+            .ga-hero h1 { font-size: 2.1rem !important; }
+            .ga-arm { width: 150px; height: 320px; bottom: -110px; opacity: .5; }
+            .ga-arm.l { left: -78px; } .ga-arm.r { right: -78px; }
+            .ga-hero .np-kicker { flex-wrap: wrap; justify-content: center; gap: 6px 10px; border-radius: 18px; padding: 8px 14px; font-size: .8rem; }
+            .ga-hero .np-kicker span { font-size: .82rem; padding: 4px 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .ga-arm { animation: none !important; } }
+</style>
 </head>
 <body>
 <div class="bg-stage" aria-hidden="true">
@@ -1237,15 +1293,147 @@
     </div>
 </div>
 <div class="bg-shade" aria-hidden="true"></div>
+<canvas id="sky-fx" aria-hidden="true"></canvas>
 
 <div class="container">
 
     <!-- ===== HERO ===== -->
-    <header class="np-hero">
+    <header class="np-hero ga-hero">
+        <div class="ga-art" id="hero-art" aria-hidden="true">
+            <canvas id="hero-fx"></canvas>
+            <div class="ga-arm l">
+<svg class="ga-svg" viewBox="0 0 300 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="galm" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#5d6b80"/><stop offset=".18" stop-color="#c9d3df"/>
+      <stop offset=".38" stop-color="#f4f7fb"/><stop offset=".62" stop-color="#9aa6b6"/>
+      <stop offset="1" stop-color="#3f4a5c"/>
+    </linearGradient>
+    <linearGradient id="galj" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7d899a"/><stop offset=".45" stop-color="#eef2f7"/>
+      <stop offset="1" stop-color="#6b7688"/>
+    </linearGradient>
+    <radialGradient id="galc" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b7c1cf"/><stop offset="1" stop-color="#55617a"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-2.5 150 620;2.5 150 620;-2.5 150 620" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+    <!-- 본체 원통 -->
+    <rect x="52" y="420" width="196" height="260" rx="26" fill="url(#galm)"/>
+    <rect x="52" y="500" width="196" height="6" fill="#3e4859" opacity=".5"/>
+    <ellipse cx="150" cy="420" rx="98" ry="28" fill="#8793a6"/>
+    <ellipse cx="150" cy="420" rx="88" ry="22" fill="#2a3346"/>
+    <ellipse cx="150" cy="421" rx="70" ry="15" fill="#0d1424"/>
+    <!-- 케이블 -->
+    <g fill="none" stroke="#9aa5b6" stroke-width="6" stroke-linecap="round">
+      <path d="M104 424 C98 370 118 336 128 304"/>
+      <path d="M128 428 C124 374 138 340 142 306"/>
+      <path d="M172 428 C176 374 162 340 158 306"/>
+      <path d="M196 424 C202 370 182 336 172 304"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".55">
+      <path d="M102 424 C96 370 116 336 126 304"/><path d="M126 428 C122 374 136 340 140 306"/>
+      <path d="M170 428 C174 374 160 340 156 306"/><path d="M194 424 C200 370 180 336 170 304"/>
+    </g>
+    <!-- 손목 링크 -->
+    <path d="M104 318 L104 270 Q104 252 122 252 L178 252 Q196 252 196 270 L196 318 Z" fill="url(#galm)" stroke="#475266" stroke-width="2"/>
+    <rect x="114" y="262" width="72" height="10" rx="5" fill="#46516a" opacity=".45"/>
+    <circle cx="150" cy="292" r="16" fill="url(#galc)" stroke="#475266" stroke-width="2"/>
+    <circle cx="150" cy="292" r="6" fill="#5a6679"/>
+    <!-- 집게: 왼쪽 날 (오른쪽 날을 좌우 반전) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-4 150 232;-20 150 232;-4 150 232" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 .3 1;.5 0 .3 1"/>
+      <g transform="translate(300 0) scale(-1 1)">
+        <path d="M150 246 L150 46 Q151 22 170 20 L188 24 L188 44 L178 48 L178 62 L192 66 L192 86 L180 90 L180 246 Q166 256 150 246 Z" fill="url(#galj)" stroke="#4b5668" stroke-width="2"/>
+        <path d="M151 200 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9" fill="#c4ccd8" stroke="#5c687b" stroke-width="1.4"/>
+        <rect x="160" y="110" width="9" height="72" rx="4.5" fill="#3d475c"/>
+        <path d="M182 100 L182 236" stroke="#ffffff" stroke-width="2" opacity=".35"/>
+      </g>
+    </g>
+    <!-- 집게: 오른쪽 날 -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="4 150 232;20 150 232;4 150 232" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 .3 1;.5 0 .3 1"/>
+      <path d="M150 246 L150 46 Q151 22 170 20 L188 24 L188 44 L178 48 L178 62 L192 66 L192 86 L180 90 L180 246 Q166 256 150 246 Z" fill="url(#galj)" stroke="#4b5668" stroke-width="2"/>
+      <path d="M151 200 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9" fill="#c4ccd8" stroke="#5c687b" stroke-width="1.4"/>
+      <rect x="160" y="110" width="9" height="72" rx="4.5" fill="#3d475c"/>
+      <path d="M182 100 L182 236" stroke="#ffffff" stroke-width="2" opacity=".35"/>
+    </g>
+    <!-- 집게 축 -->
+    <circle cx="150" cy="232" r="30" fill="url(#galc)" stroke="#475266" stroke-width="2.2"/>
+    <circle cx="150" cy="232" r="15" fill="none" stroke="#5a6679" stroke-width="3"/>
+    <circle cx="150" cy="232" r="6" fill="#4d586c"/>
+  </g>
+</svg></div>
+            <div class="ga-arm r">
+<svg class="ga-svg" viewBox="0 0 300 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="garm" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#5d6b80"/><stop offset=".18" stop-color="#c9d3df"/>
+      <stop offset=".38" stop-color="#f4f7fb"/><stop offset=".62" stop-color="#9aa6b6"/>
+      <stop offset="1" stop-color="#3f4a5c"/>
+    </linearGradient>
+    <linearGradient id="garj" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7d899a"/><stop offset=".45" stop-color="#eef2f7"/>
+      <stop offset="1" stop-color="#6b7688"/>
+    </linearGradient>
+    <radialGradient id="garc" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b7c1cf"/><stop offset="1" stop-color="#55617a"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-2.5 150 620;2.5 150 620;-2.5 150 620" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+    <!-- 본체 원통 -->
+    <rect x="52" y="420" width="196" height="260" rx="26" fill="url(#garm)"/>
+    <rect x="52" y="500" width="196" height="6" fill="#3e4859" opacity=".5"/>
+    <ellipse cx="150" cy="420" rx="98" ry="28" fill="#8793a6"/>
+    <ellipse cx="150" cy="420" rx="88" ry="22" fill="#2a3346"/>
+    <ellipse cx="150" cy="421" rx="70" ry="15" fill="#0d1424"/>
+    <!-- 케이블 -->
+    <g fill="none" stroke="#9aa5b6" stroke-width="6" stroke-linecap="round">
+      <path d="M104 424 C98 370 118 336 128 304"/>
+      <path d="M128 428 C124 374 138 340 142 306"/>
+      <path d="M172 428 C176 374 162 340 158 306"/>
+      <path d="M196 424 C202 370 182 336 172 304"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".55">
+      <path d="M102 424 C96 370 116 336 126 304"/><path d="M126 428 C122 374 136 340 140 306"/>
+      <path d="M170 428 C174 374 160 340 156 306"/><path d="M194 424 C200 370 180 336 170 304"/>
+    </g>
+    <!-- 손목 링크 -->
+    <path d="M104 318 L104 270 Q104 252 122 252 L178 252 Q196 252 196 270 L196 318 Z" fill="url(#garm)" stroke="#475266" stroke-width="2"/>
+    <rect x="114" y="262" width="72" height="10" rx="5" fill="#46516a" opacity=".45"/>
+    <circle cx="150" cy="292" r="16" fill="url(#garc)" stroke="#475266" stroke-width="2"/>
+    <circle cx="150" cy="292" r="6" fill="#5a6679"/>
+    <!-- 집게: 왼쪽 날 (오른쪽 날을 좌우 반전) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-4 150 232;-20 150 232;-4 150 232" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 .3 1;.5 0 .3 1"/>
+      <g transform="translate(300 0) scale(-1 1)">
+        <path d="M150 246 L150 46 Q151 22 170 20 L188 24 L188 44 L178 48 L178 62 L192 66 L192 86 L180 90 L180 246 Q166 256 150 246 Z" fill="url(#garj)" stroke="#4b5668" stroke-width="2"/>
+        <path d="M151 200 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9" fill="#c4ccd8" stroke="#5c687b" stroke-width="1.4"/>
+        <rect x="160" y="110" width="9" height="72" rx="4.5" fill="#3d475c"/>
+        <path d="M182 100 L182 236" stroke="#ffffff" stroke-width="2" opacity=".35"/>
+      </g>
+    </g>
+    <!-- 집게: 오른쪽 날 -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="4 150 232;20 150 232;4 150 232" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 .3 1;.5 0 .3 1"/>
+      <path d="M150 246 L150 46 Q151 22 170 20 L188 24 L188 44 L178 48 L178 62 L192 66 L192 86 L180 90 L180 246 Q166 256 150 246 Z" fill="url(#garj)" stroke="#4b5668" stroke-width="2"/>
+      <path d="M151 200 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9 l9 -9 l-9 -9" fill="#c4ccd8" stroke="#5c687b" stroke-width="1.4"/>
+      <rect x="160" y="110" width="9" height="72" rx="4.5" fill="#3d475c"/>
+      <path d="M182 100 L182 236" stroke="#ffffff" stroke-width="2" opacity=".35"/>
+    </g>
+    <!-- 집게 축 -->
+    <circle cx="150" cy="232" r="30" fill="url(#garc)" stroke="#475266" stroke-width="2.2"/>
+    <circle cx="150" cy="232" r="15" fill="none" stroke="#5a6679" stroke-width="3"/>
+    <circle cx="150" cy="232" r="6" fill="#4d586c"/>
+  </g>
+</svg></div>
+        </div>
         <div class="np-kicker"><span>ENDOROBOTICS</span> IT 인프라·보안 리드 지원 포트폴리오</div>
         <h1>황준명 <small>Hwang Jun-myeong</small></h1>
         <p class="np-role">IT 인프라 · 정보보안 · 경력 6년</p>
-        <p class="np-lead">서버·NAS·방화벽·VPN을 직접 구축하고, DLP·DRM과 생성형 AI 정책까지 1인으로 운영해 온 인프라·보안 담당자입니다.<br>수술로봇의 기술자료를 다루는 엔도로보틱스에서, 정책 문서에 머물지 않고 직접 구현해 기록이 남는 인프라·보안 체계를 만들고 싶습니다.</p>
+        <p class="np-lead"><span class="ln">서버·NAS·방화벽·VPN을 직접 구축하고, DLP·DRM과 생성형 AI 정책까지 1인으로 운영해 온 인프라·보안 담당자입니다.</span><span class="ln">수술로봇의 기술자료를 다루는 엔도로보틱스에서, 정책 문서에 머물지 않고 직접 구현해 기록이 남는 보안 체계를 만들겠습니다.</span></p>
         <nav class="np-nav" aria-label="섹션 이동">
             <a href="#s0">01 경력 여정</a>
             <a href="#s1">02 모집공고 기반 직무 수행 역량</a>
@@ -2885,5 +3073,60 @@
 
 </script>
 <script data-goatcounter="https://hwanggg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+/* v-endo · 반짝이는 빛 점 + 떠오르는 입자 (페이지 전체, 히어로) */
+(function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function field(canvas, opts) {
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, stars = [], dust = [], raf = null;
+        const t0 = performance.now();
+        function size() {
+            const r = opts.box ? canvas.parentElement.getBoundingClientRect() : { width: innerWidth, height: innerHeight };
+            const D = Math.min(devicePixelRatio || 1, 2);
+            W = r.width; H = r.height; canvas.width = W * D; canvas.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
+            const n = Math.round(W * H / opts.area);
+            stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, ph: Math.random() * 6.28,
+                sp: .5 + Math.random() * 1.3, r: opts.r * (.6 + Math.random() * .9), warm: Math.random() < .12 }));
+            dust = Array.from({ length: Math.round(n * .9) }, () => ({ x: Math.random() * W, y: Math.random() * H,
+                v: 6 + Math.random() * 16, r: .6 + Math.random() * 1.5, ph: Math.random() * 6.28 }));
+        }
+        function frame(now) {
+            const t = (now - t0) / 1000;
+            ctx.clearRect(0, 0, W, H);
+            for (const d of dust) {
+                const y = ((d.y - t * d.v) % H + H) % H;
+                const a = (.12 + .3 * (.5 + .5 * Math.sin(t * 1.2 + d.ph))) * opts.k;
+                ctx.fillStyle = 'rgba(150,215,255,' + a.toFixed(3) + ')';
+                ctx.beginPath(); ctx.arc(d.x + Math.sin(t * .4 + d.ph) * 6, y, d.r, 0, 6.283); ctx.fill();
+            }
+            for (const s of stars) {
+                const w = Math.max(0, Math.sin(t * s.sp + s.ph)); const a = w * w * .75 * opts.k;
+                if (a < .02) continue;
+                const rgb = s.warm ? '255,214,150' : '170,225,255';
+                const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+                g.addColorStop(0, 'rgba(' + rgb + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+                if (w > .88) {
+                    const f = (w - .88) / .12, L = s.r * .75;
+                    ctx.strokeStyle = 'rgba(235,247,255,' + (f * .85 * opts.k).toFixed(3) + ')'; ctx.lineWidth = .9;
+                    ctx.beginPath(); ctx.moveTo(s.x - L, s.y); ctx.lineTo(s.x + L, s.y); ctx.moveTo(s.x, s.y - L); ctx.lineTo(s.x, s.y + L); ctx.stroke();
+                }
+            }
+            raf = requestAnimationFrame(frame);
+        }
+        size(); addEventListener('resize', size);
+        if (reduce) return;
+        raf = requestAnimationFrame(frame);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) { cancelAnimationFrame(raf); raf = null; } else if (!raf) raf = requestAnimationFrame(frame);
+        });
+    }
+    const sky = document.getElementById('sky-fx'), hero = document.getElementById('hero-fx');
+    if (sky) field(sky, { area: 26000, r: 14, k: .8 });
+    if (hero) field(hero, { area: 9000, r: 16, k: 1, box: true });
+})();
+</script>
 </body>
 </html>
