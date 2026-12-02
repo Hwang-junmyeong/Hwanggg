@@ -65,10 +65,9 @@
             object-fit: cover; object-position: 50% 50%;
             filter: saturate(0.45) brightness(0.62) contrast(1.08);
         }
-        .bg-tint {
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(75% 65% at 50% 28%, #1a4fb8 0%, #0e3384 42%, #071c4f 75%, #04112f 100%);
+        .bg-tint {   /* 인프라 포털과 같은 행성 사진 위에 파란색만 입힘 */
+            position: absolute; inset: 0; mix-blend-mode: color;
+            background: linear-gradient(160deg, rgba(45,100,240,.88), rgba(30,85,225,.75) 55%, rgba(30,120,230,.75));
         }
         #bg-fx { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
         .bg-shade {
@@ -1226,14 +1225,16 @@
 
     
         /* ===== v-endo · 홈페이지 키비주얼(기계팔) 전체 배경 ===== */
-        .kv { position: absolute; inset: 0; opacity: var(--kvo, .92); filter: brightness(.95) contrast(1.04); transition: opacity .25s linear; }
+        /* --kvw: 사진 한 장의 가로 폭(이전 화면 꽉 채움 대비 약 30% 작게). 왼팔은 왼쪽 아래, 오른팔은 오른쪽 아래에 붙임 */
+        .kv { --kvw: min(68vw, 128vh); position: absolute; inset: 0; opacity: var(--kvo, .92); filter: brightness(.95) contrast(1.04); transition: opacity .25s linear; }
         .kv-half {
             position: absolute; inset: 0;
-            background: url("endo_key_visual.webp") center 55% / cover no-repeat;
+            background: url("endo_key_visual.webp") no-repeat;
+            background-size: var(--kvw) auto;
             will-change: transform;
         }
-        .kv-half.l { clip-path: inset(0 50% 0 0); transform-origin: 22% 100%; animation: kv-l 9s ease-in-out infinite alternate; }
-        .kv-half.r { clip-path: inset(0 0 0 50%); transform-origin: 78% 100%; animation: kv-r 11s ease-in-out infinite alternate; }
+        .kv-half.l { background-position: left bottom;  clip-path: inset(0 calc(100% - var(--kvw) / 2) 0 0); transform-origin: 15% 100%; animation: kv-l 9s ease-in-out infinite alternate; }
+        .kv-half.r { background-position: right bottom; clip-path: inset(0 0 0 calc(100% - var(--kvw) / 2)); transform-origin: 85% 100%; animation: kv-r 11s ease-in-out infinite alternate; }
         @keyframes kv-l { from { transform: rotate(-1.2deg); } to { transform: rotate(1deg) translateY(-6px); } }
         @keyframes kv-r { from { transform: rotate(1.2deg); } to { transform: rotate(-1deg) translateY(-6px); } }
         .bg-shade {
@@ -1256,7 +1257,7 @@
         @media (max-width: 1020px) { .ga-hero .np-lead .ln { white-space: normal; } }
         @media (max-width: 760px) {
             .kv { opacity: calc(var(--kvo, .92) * .65); }
-            .kv-half { background-size: 165% auto; background-position: center 96%; }
+            .kv { --kvw: 118vw; }
             .bg-shade { background: rgba(3,10,32,.35); }
             .np-hero.ga-hero { padding: 56px 8px 44px; }
             .ga-hero h1 { font-size: 2.1rem !important; }
@@ -1269,7 +1270,7 @@
 <body>
 <div class="bg-stage" aria-hidden="true">
     <div class="bg-move">
-        <img class="bg-photo" id="bg-photo" alt="" style="display:none">
+        <img class="bg-photo" id="bg-photo" alt="" src="https://hwang-junmyeong.github.io/Hwanggg/bg-globe.jpg">
         <div class="bg-tint"></div>
         <div class="kv"><div class="kv-half l"></div><div class="kv-half r"></div></div>
         <canvas id="bg-fx"></canvas>
