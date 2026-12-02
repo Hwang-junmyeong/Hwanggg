@@ -1230,16 +1230,17 @@
         .kv-half {
             position: absolute; inset: 0;
             background: url("endo_key_visual.webp") no-repeat;
-            background-size: var(--kvw) auto;
+            /* 가로 10% 얇게, 세로 10% 길게 (원본 비율 16:10) */
+            background-size: calc(var(--kvw) * .9) calc(var(--kvw) * .625 * 1.1);
             will-change: transform;
         }
-        .kv-half.l { background-position: left bottom;  clip-path: inset(0 calc(100% - var(--kvw) / 2) 0 0); transform-origin: 15% 100%; animation: kv-l 9s ease-in-out infinite alternate; }
-        .kv-half.r { background-position: right bottom; clip-path: inset(0 0 0 calc(100% - var(--kvw) / 2)); transform-origin: 85% 100%; animation: kv-r 11s ease-in-out infinite alternate; }
+        .kv-half.l { background-position: left bottom;  clip-path: inset(0 calc(100% - var(--kvw) * .45) 0 0); transform-origin: 15% 100%; animation: kv-l 9s ease-in-out infinite alternate; }
+        .kv-half.r { background-position: right bottom; clip-path: inset(0 0 0 calc(100% - var(--kvw) * .45)); transform-origin: 85% 100%; animation: kv-r 11s ease-in-out infinite alternate; }
         @keyframes kv-l { from { transform: rotate(-1.2deg); } to { transform: rotate(1deg) translateY(-6px); } }
         @keyframes kv-r { from { transform: rotate(1.2deg); } to { transform: rotate(-1deg) translateY(-6px); } }
         .bg-shade {
             background:
-                radial-gradient(38% 60% at 50% 45%, rgba(3,10,32,.55) 0%, rgba(3,10,32,.25) 70%, transparent 100%),
+                radial-gradient(40% 46% at 50% 32%, rgba(3,10,32,.72) 0%, rgba(3,10,32,.4) 65%, transparent 100%),
                 linear-gradient(180deg, rgba(3,10,32,.15) 0%, rgba(3,10,32,.35) 100%);
         }
         .np-hero.ga-hero {
@@ -1248,7 +1249,10 @@
             padding: 92px 24px 80px; margin-bottom: 40px;
         }
         .ga-hero h1 { font-size: 3.1rem !important; text-shadow: 0 4px 30px rgba(0,0,0,.65); }
-        .ga-hero .np-role { font-size: 1.15rem; }
+        /* 글씨 가독성: 밝은 그라데이션 + 그림자, 가운데 어둡게 */
+        .ga-hero .np-role { font-size: 1.18rem; background: linear-gradient(90deg, #9cc4ff, #8ff0e6); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px rgba(0,0,0,.9)); }
+        .ga-hero h1 small { color: #d4defa; }
+        .ga-hero .np-nav a { background: rgba(5,14,40,.72); }
         .ga-hero .np-lead { max-width: none; margin: 18px auto 0; color: #eef3ff; font-size: 1.04rem; line-height: 1.85; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
         .ga-hero .np-lead .ln { display: block; white-space: nowrap; }
         .ga-hero .np-kicker, .ga-hero .np-nav { justify-content: center; }
@@ -2230,9 +2234,9 @@
         ctx.clip();
         const band = rx * 0.35;
         const g = ctx.createLinearGradient(x - band, 0, x + band, 0);
-        g.addColorStop(0, 'rgba(200,185,255,0)');
-        g.addColorStop(0.5, 'rgba(200,185,255,0.22)');
-        g.addColorStop(1, 'rgba(200,185,255,0)');
+        g.addColorStop(0, 'rgba(180,210,255,0)');
+        g.addColorStop(0.5, 'rgba(180,210,255,0.22)');
+        g.addColorStop(1, 'rgba(180,210,255,0)');
         ctx.fillStyle = g;
         ctx.fillRect(x - band, c.y - ry, band * 2, ry * 1.1);
         ctx.restore();
@@ -2246,14 +2250,14 @@
         ctx.save();
         ctx.lineCap = 'round';
         ctx.beginPath(); ctx.ellipse(c.x, c.y, rx * 0.985, ry * 0.985, 0, a - 0.28, a);
-        ctx.strokeStyle = 'rgba(215,205,255,0.14)'; ctx.lineWidth = 10; ctx.stroke();
-        ctx.strokeStyle = 'rgba(235,230,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = 'rgba(200,220,255,0.14)'; ctx.lineWidth = 10; ctx.stroke();
+        ctx.strokeStyle = 'rgba(230,240,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
     }
 
     // 돔을 도는 궤도 빛
     const ORBITS = [
-        { cx: 0.52, cy: 0.60, rx: 0.33, ry: 0.10, rot: -0.12, speed: 0.22,  phase: 0, rgb: '190,140,255',  alpha: 0.7 },
+        { cx: 0.52, cy: 0.60, rx: 0.33, ry: 0.10, rot: -0.12, speed: 0.22,  phase: 0, rgb: '125,175,255',  alpha: 0.7 },
         { cx: 0.51, cy: 0.63, rx: 0.40, ry: 0.17, rot: -0.05, speed: -0.14, phase: 2, rgb: '140,235,230', alpha: 0.5 }
     ];
     function orbit(t, o) {
@@ -2293,13 +2297,13 @@
             const a = s * s * 0.65;
             if (a < 0.02) continue;
             const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 16);
-            g.addColorStop(0, `rgba(205,195,255,${a.toFixed(3)})`);
-            g.addColorStop(1, 'rgba(205,195,255,0)');
+            g.addColorStop(0, `rgba(190,215,255,${a.toFixed(3)})`);
+            g.addColorStop(1, 'rgba(190,215,255,0)');
             ctx.fillStyle = g;
             ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill();
             if (s > 0.9) {
                 const f = (s - 0.9) * 10;
-                ctx.strokeStyle = `rgba(235,230,255,${(f * 0.8).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(230,240,255,${(f * 0.8).toFixed(3)})`;
                 ctx.lineWidth = 0.8;
                 ctx.beginPath();
                 ctx.moveTo(p.x - 10, p.y); ctx.lineTo(p.x + 10, p.y);
@@ -2314,7 +2318,7 @@
         for (const f of floaters) {
             const y = ((f.y - t * f.v) % H + H) % H;
             const a = 0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + f.ph));
-            ctx.fillStyle = f.warm ? `rgba(190,140,255,${(a * 0.7).toFixed(3)})` : `rgba(150,225,235,${a.toFixed(3)})`;
+            ctx.fillStyle = f.warm ? `rgba(150,190,255,${(a * 0.7).toFixed(3)})` : `rgba(150,225,235,${a.toFixed(3)})`;
             ctx.beginPath(); ctx.arc(f.x, y, f.r, 0, Math.PI * 2); ctx.fill();
         }
     }
@@ -2323,7 +2327,10 @@
         const t = (now - t0) / 1000;
         ctx.clearRect(0, 0, W, H);
         drift(t);
-
+        domeScan(t);
+        ORBITS.forEach(o => orbit(t, o));
+        domeSheen(t);
+        twinkles(t);
     }
 
     function loop(now) { drawFrame(now); raf = requestAnimationFrame(loop); }
