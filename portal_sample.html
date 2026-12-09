@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT 인프라 통합 포털 · 샘플 화면</title>
+<style>
+:root{
+  --ground:#0b0f17; --panel:#121825; --panel2:#182032; --line:rgba(255,255,255,.10);
+  --ink:#eef3f7; --soft:rgba(226,236,242,.74); --mute:rgba(200,215,224,.5);
+  --accent:#7fe6c3; --accent-a:rgba(127,230,195,.12); --accent-l:rgba(127,230,195,.38);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:26px clamp(14px,3vw,28px) 34px}
+.sample{display:flex;align-items:center;gap:8px;margin-bottom:18px;padding:8px 14px;border-radius:999px;border:1px dashed rgba(233,196,106,.45);background:rgba(233,196,106,.06);color:#f1d58e;font-size:12.5px;width:fit-content}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:700;letter-spacing:.01em}
+.brand .co{font-size:20px;color:var(--ink)}
+.brand .in{font-size:18px;color:var(--accent);font-family:"Comfortaa",system-ui,sans-serif}
+.who{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--soft)}
+.who b{color:var(--ink)}
+.who span{padding:4px 11px;border-radius:999px;font-size:12px}
+.who .adm{background:var(--accent-a);border:1px solid var(--accent-l);color:var(--accent);font-weight:600}
+.who .out{border:1px solid var(--line)}
+h1{margin:30px 0 6px;font-size:clamp(24px,3.4vw,32px);font-weight:600;letter-spacing:-.02em}
+h1 b{color:var(--accent)}
+.lede{margin:0 0 22px;color:var(--soft);font-size:14.5px;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.grid{grid-template-columns:1fr}}
+.tile{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:18px 18px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s,background .25s}
+.tile:hover{border-color:var(--accent-l);transform:translateY(-2px)}
+.tile[aria-expanded="true"]{border-color:var(--accent);background:linear-gradient(160deg,rgba(127,230,195,.10),var(--panel) 60%)}
+.th{display:flex;align-items:center;gap:11px}
+.ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--accent-a);border:1px solid rgba(127,230,195,.2);font-size:18px;flex:none}
+.name{font-size:16px;font-weight:600}
+.note{font-size:12px;color:var(--mute)}
+.chev{position:absolute;right:16px;top:20px;color:var(--mute);transition:transform .25s}
+.tile[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--accent)}
+.tb{display:flex;flex-direction:column;gap:3px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.tb .li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75;margin-right:8px;vertical-align:middle}
+.drawer{grid-column:1/-1;display:none;padding:10px;border-radius:16px;border:1px solid var(--accent-l);background:linear-gradient(160deg,rgba(127,230,195,.07),var(--panel2) 45%);animation:pop .25s ease-out}
+.drawer.open{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.sub{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;animation:rise .35s ease both;animation-delay:calc(var(--i)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sub:hover,.sub.on{background:var(--accent-a);border-color:var(--accent-l)}
+.sub span{flex:1}
+.sub .se{flex:none;width:18px;text-align:center}
+.sub .adm{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--accent-l);color:var(--accent)}
+.detail{display:none;margin-top:10px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);font-size:13.5px;line-height:1.7;color:var(--soft)}
+.detail.show{display:block}
+.detail h4{margin:0 0 4px;font-size:14.5px;color:var(--ink)}
+.detail .rec{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.detail .rec i{font-style:normal;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--accent-a);border:1px solid rgba(127,230,195,.25);color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lnk{flex:1 1 240px;display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.lnk small{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--mute);font-size:12px}
+.foot{margin-top:22px;font-size:12px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sample">⚠️ 샘플 화면 · 회사명·주소·IP·사람 이름은 예시 값으로 바꿨습니다</div>
+  <header>
+    <div class="brand"><span class="co">COMPANY</span><span class="in">infra</span></div>
+    <div class="who"><b>홍길동</b><span class="adm">관리자</span><span class="out">로그아웃</span></div>
+  </header>
+
+  <h1>IT 인프라 <b>바로가기</b></h1>
+  <p class="lede">통합계정으로 로그인하면 신청·조회·관리를 모두 여기서 합니다. 타일을 누르면 메뉴가 열립니다.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <nav class="links">
+    <div class="lnk">🔗 솔루션 설치파일 공유서버 <small>files.example.local</small></div>
+    <div class="lnk">📈 서버 모니터링 (Grafana) <small>monitor.example.local</small></div>
+  </nav>
+  <p class="foot">실제 포털은 사내망·통합계정 로그인 뒤에서만 열립니다. 이 페이지는 메뉴 구성을 보여 드리기 위한 샘플입니다.</p>
+</div>
+
+<script>
+const MENUS = [
+  { k:'idc', e:'🗄️', name:'IDC', note:'서버 및 IP 관리', tb:['<b>예시 IDC 센터</b>','랙 3개 · 서버·VM 105대'], subs:[
+    ['🧱','랙 레이아웃','랙 정면도에 서버 위치와 Zabbix 실시간 상태를 함께 표시합니다.',['서버 위치','장애 상태']],
+    ['📋','서버 목록','서버마다 담당자·용도·OS·IP를 한 줄로 관리합니다. 담당자 없는 서버가 바로 보입니다.',['담당자','변경 이력']],
+    ['🧩','VM · IP 대역','VM IP 대역을 장부 기준으로 보여 주고, 빈 IP만 새로 배정합니다.',['IP 배정','중복 확인']],
+  ]},
+  { k:'office', e:'🏢', name:'사무실', note:'층별 배치 · 네트워크', tb:['<b>예시 본사</b>','5층 · 6층 · 12층'], subs:[
+    ['🗺️','층별 배치도','자리·랙·공유기 위치를 층별로 보여 줍니다. 공사·장애 때 업체와 같은 화면을 봅니다.',['자리 배치']],
+    ['🌐','내 사무실 IP','지금 PC의 IP를 장부와 대조하고, 새 IP 받기·변경·반납과 설정 파일 내려받기를 합니다.',['IP 신청','IP 반납']],
+  ]},
+  { k:'request', e:'📝', name:'신청서', note:'신청 · 승인', tb:['<span class="li">통합계정 · 방화벽 오픈</span>','<span class="li">VM · VM 사양 · VPN</span>'], subs:[
+    ['👤','통합계정 신청','입사자 계정을 신청하면 처리 후 안내 메일이 자동으로 나갑니다.',['신청자','승인자','처리 일시']],
+    ['🛡️','방화벽 오픈','출발지·목적지·포트·기간을 받아 만료 임박 건을 따로 관리합니다.',['오픈 기간','만료 알림']],
+    ['🖥️','VM 서버 신청','표준 OS 템플릿(Rocky·Ubuntu) 중에서만 고르도록 해 구버전 OS를 막습니다.',['사양','IP 자동 부여']],
+    ['⚙️','VM 사양 변경','CPU·메모리·디스크 변경 요청과 처리 결과를 남깁니다.',['변경 전후']],
+    ['🔐','VPN 계정 신청','공용 계정 대신 개인 계정·승인제. 고객사 계정은 최대 6개월로 기간 제한합니다.',['승인','만료일']],
+  ]},
+  { k:'manual', e:'📘', name:'매뉴얼', note:'사용 안내', tb:['<span class="li">VPN 접속</span>','<span class="li">사무실 PC IP 설정</span>'], subs:[
+    ['🔐','VPN 접속 매뉴얼','클라이언트 설치부터 접속 확인까지 화면 순서대로 안내합니다.',[]],
+    ['🌐','사무실 PC IP 설정','받은 IP를 PC에 적용하는 방법을 OS별로 안내합니다.',[]],
+    ['🧹','연말 서버 정리 가이드','담당자가 서버 사용·반납을 회신하는 방법을 안내합니다.',[]],
+  ]},
+  { k:'admin', e:'🗂️', name:'관리자', note:'IT 담당자 전용', tb:['<span class="li">신청서 · 로그</span>','<span class="li">장비 · 서버 정리</span>'], subs:[
+    ['🗂️','신청서 관리','상태(접수·처리중·완료·반려·회수)와 처리자, 만료 임박 건을 한 화면에서 봅니다.',['상태 변경','처리자'],1],
+    ['📜','로그','로그인·관리자 작업·신청서·메일·IP 다섯 갈래로 쌓이고, 검색해서 CSV로 내려받습니다.',['로그인 실패','차단'],1],
+    ['📦','장비 관리','도입·반출(회수)·폐기 확인서를 만들고 이력을 남깁니다.',['반출 확인서','폐기 증적'],1],
+    ['🧹','연말 서버 정리','서버 105대의 담당자에게 사용·반납 회신을 받고, 미회신은 본부장에게 자동 이관합니다.',['회신 기록','이관'],1],
+  ]},
+  { k:'links', e:'🔗', name:'바로 링크', note:'자주 쓰는 사이트', tb:['<span class="li">설치파일 공유서버</span>','<span class="li">서버 모니터링</span>'], subs:[
+    ['☁️','사내 드라이브','본부별 권한이 나뉜 사내 드라이브(통합계정 로그인)로 이동합니다.',[]],
+    ['📈','서버 모니터링','Grafana 대시보드(보기 전용 권한)로 이동합니다.',[]],
+    ['🔗','설치파일 공유서버','솔루션 설치파일을 내려받는 내부 서버입니다.',[]],
+  ]},
+];
+const grid = document.getElementById('grid');
+let drawer = null, active = null;
+MENUS.forEach(m => {
+  const b = document.createElement('button');
+  b.className = 'tile'; b.type = 'button'; b.setAttribute('aria-expanded','false'); b.dataset.k = m.k;
+  b.innerHTML = `<span class="th"><span class="ico">${m.e}</span><span><span class="name">${m.name}</span><br><span class="note">${m.note}</span></span></span><span class="chev">⌄</span><span class="tb">${m.tb.map(x=>`<span>${x}</span>`).join('')}</span>`;
+  b.addEventListener('click', () => toggle(b, m));
+  grid.appendChild(b);
+});
+function toggle(btn, m){
+  if (drawer) drawer.remove();
+  if (active) active.setAttribute('aria-expanded','false');
+  if (active === btn){ active = null; drawer = null; return; }
+  active = btn; btn.setAttribute('aria-expanded','true');
+  drawer = document.createElement('div'); drawer.className = 'drawer open';
+  drawer.innerHTML = `<div class="subs">${m.subs.map((s,i)=>`<button class="sub" type="button" style="--i:${i}" data-i="${i}"><span class="se">${s[0]}</span><span>${s[1]}</span>${s[4]?'<em class="adm">관리자</em>':''}</button>`).join('')}</div><div class="detail"></div>`;
+  // 누른 타일이 있는 줄의 끝에 패널을 끼움
+  const tiles = [...grid.querySelectorAll('.tile')], top = btn.offsetTop;
+  let last = btn; tiles.forEach(t => { if (Math.abs(t.offsetTop - top) < 4) last = t; });
+  last.after(drawer);
+  const det = drawer.querySelector('.detail');
+  drawer.querySelectorAll('.sub').forEach(sb => sb.addEventListener('click', () => {
+    drawer.querySelectorAll('.sub').forEach(x => x.classList.toggle('on', x === sb));
+    const s = m.subs[+sb.dataset.i];
+    det.innerHTML = `<h4>${s[0]} ${s[1]}</h4>${s[2]}${s[3].length?`<div class="rec">${s[3].map(r=>`<i>📜 ${r}</i>`).join('')}</div>`:''}`;
+    det.classList.add('show');
+  }));
+}
+</script>
+</body>
+</html>

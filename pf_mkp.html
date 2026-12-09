@@ -1258,6 +1258,25 @@
             .ga-hero .np-kicker span { font-size: .82rem; padding: 4px 12px; }
         }
 
+        /* ===== v-mkp · 통합 포털 섹션 ===== */
+        .pt-top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; margin-bottom: 18px; }
+        @media (max-width: 860px) { .pt-top { grid-template-columns: 1fr; } }
+        .pt-why, .pt-what { background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+        .pt-what p { color: var(--text-body); line-height: 1.8; margin: 12px 0 14px; font-size: .96rem; }
+        .pt-what p b { color: #fff; }
+        .pt-what .pt-meta { margin: 14px 0 0; font-size: .82rem; color: var(--text-sub); }
+        .pt-why .tl-issues { margin-top: 12px; }
+        .pt-frame { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #0b0f17; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+        .pt-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #161d2b; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--text-sub); }
+        .pt-bar > span { width: 10px; height: 10px; border-radius: 50%; background: #3a4358; }
+        .pt-bar b { margin-left: 8px; font-weight: 600; }
+        .pt-bar a { margin-left: auto; color: #67e8f9; text-decoration: none; }
+        .pt-frame iframe { display: block; width: 100%; height: 640px; border: 0; background: #0b0f17; }
+        @media (max-width: 640px) { .pt-frame iframe { height: 720px; } }
+        .pt-actions { margin-top: 16px; }
+        .modal-content .pt-frame { margin: 6px 0 18px; }
+        .modal-content .pt-frame iframe { height: 560px; }
+
         /* ===== v-mkp · 단색 배경 ===== */
         :root {
             --bg-color: #11101f; --bg-deep: #11101f;
@@ -1302,7 +1321,7 @@
         <nav class="np-nav" aria-label="섹션 이동">
             <a href="#s0">01 경력 여정</a>
             <a href="#s1">02 모집공고 기반 직무 수행 역량</a>
-            <a href="#s2">03 일하는 방식과 사례</a>
+            <a href="#s2">03 IT 인프라 통합 포털</a>
         </nav>
     </header>
 
@@ -1342,60 +1361,36 @@
 
     <!-- ===== 03 인재상 ===== -->
     <section class="np-sec" id="s2">
-        <div class="np-sh"><span class="no">03</span><div><h2>일하는 방식과 사례</h2><p>엠케이피 IT·정보보안 담당에게 필요한 일(있는 자원으로 운영 · 필요한 도구는 직접 · 기준과 증적 · 사용자 지원)에 실제로 겪은 사례를 연결했습니다.</p></div></div>
-        
-        <div class="tl-hero">
-            <div class="tl-hero-q">
-                <span class="tl-hero-k">❓ 스스로 던진 질문</span>
-                <h3>“매년 반복되는 인프라 이슈들, <em>하나로 통일할 순 없을까?</em>”</h3>
+        <div class="np-sh"><span class="no">03</span><div><h2>직접 만든 IT 인프라 통합 포털</h2><p>약 20년간 인프라 담당이 없던 다이퀘스트에서, 메신저·엑셀·구두로 흩어져 있던 요청과 장부를 하나로 모으려고 AI 코딩 도구로 혼자 기획·개발·운영한 사내 포털입니다.</p></div></div>
+        <div class="pt-top">
+            <div class="pt-why">
+                <span class="tl-hero-k">❓ 만들게 된 이유</span>
                 <ul class="tl-issues">
-                    <li><span>🧱</span>VM에 구버전 OS가 깔려 생기는 호환성 이슈</li>
-                    <li><span>🔐</span>몇 년째 같은 SSL VPN 단일 계정·비밀번호, 잦은 무인가 내부 접속</li>
+                    <li><span>🧱</span>VM마다 구버전 OS가 깔려 생기는 호환성 문제</li>
+                    <li><span>🔐</span>몇 년째 모두가 함께 쓰던 VPN 공용 계정</li>
                     <li><span>🌐</span>아무도 관리하지 않는 사설 IP 대역</li>
                     <li><span>💤</span>담당자 없이 방치된 서버</li>
-                    <li><span>📑</span>최신화되지 않은 채 흩어진 인프라 엑셀 문서들</li>
+                    <li><span>📑</span>최신화되지 않은 채 흩어진 인프라 엑셀 문서</li>
                 </ul>
             </div>
-            <div class="tl-hero-a">
-                <span class="tl-hero-k">✨ 자동화 · 필요한 도구는 직접 만들어 운영합니다</span>
-                <a class="np-shot" href="https://hwang-junmyeong.github.io/Hwanggg/pf_portal.html"><img src="https://hwang-junmyeong.github.io/Hwanggg/img/pt/home.webp" alt="IT 인프라 포털 메인 화면 (회사 정보 블러)" loading="lazy"><span>실제 메인 화면 · 회사명·주소 블러</span></a>
-                <div class="tl-txt">
-                    <b class="big">IT 인프라 포털 · 증적이 남는 하나의 창구</b>
-                <p class="np-lead2">모든 요청을 <b>통합계정 로그인 뒤</b>로 모았습니다. VM은 표준 OS로 신청받고, VPN은 개인 계정·승인제로, IP는 장부 기준 자동 부여, 서버는 담당자가 직접 확인하게 만들었습니다. 일을 처리하는 것만으로 증적이 남습니다.</p>
-                    <div class="proof"><span><i>🔑</i>통합계정 로그인</span><span><i>🌐</i>사설 IP 자동 부여</span><span><i>📜</i>로그 자동 수집</span><span><i>📦</i>반출입 확인서</span><span><i>🔐</i>VPN 승인제</span><span><i>🗄️</i>IDC 서버 랙</span><span><i>🗺️</i>사무실 레이아웃</span><span><i>📘</i>IT 매뉴얼</span></div>
-                    <div class="np-actions">
-                        <a class="np-btn" href="https://hwang-junmyeong.github.io/Hwanggg/pf_portal.html">포털 프로젝트 페이지 →</a>
-                        <button class="np-btn ghost" type="button" data-target="portal-modal">요약 보기</button>
-                    </div>
-                </div>
+            <div class="pt-what">
+                <span class="tl-hero-k">✨ 그래서 만든 것</span>
+                <p>모든 요청을 <b>통합계정(LDAP) 로그인 뒤</b>의 신청서로만 받습니다. VM은 표준 OS로, VPN은 개인 계정·승인제로, IP는 장부 기준으로 자동 부여하고, 서버는 담당자가 직접 사용·반납을 회신합니다. <b>일을 처리하는 것만으로 누가·언제·무엇을·누가 승인했는지 기록이 남습니다.</b></p>
+                <div class="proof"><span><i>🔑</i>통합계정 로그인</span><span><i>📝</i>신청서 5종</span><span><i>🌐</i>사설 IP 자동 부여</span><span><i>📜</i>로그 5갈래 자동 수집</span><span><i>📦</i>반출입·폐기 확인서</span><span><i>🧹</i>서버 105대 담당자 확인</span></div>
+                <p class="pt-meta">2026.10.14 ~ · 1인 기획·구현·운영 · 일부 기능 선오픈, 12월 정식 오픈</p>
             </div>
         </div>
-        <div class="np-grid g3">
-            <div class="card expandable press tl-card" data-target="monitor-modal" tabindex="0" role="button">
-                <span class="tl-no">01</span>
-                <h3>있는 자원으로 · 바로 움직입니다</h3>
-                <p class="kw">예산이 없다고 멈추지 않고, 있는 자원으로 길을 찾습니다</p>
-                <div class="tl-case"><span>사례 · 젠큐릭스</span>유지보수도 예산도 없던 방화벽에 의심 정황 → <b>안 쓰는 PC로 로그 수집 서버</b>를 만들어 1차 문제를 막고, 방화벽 로그를 직접 익힘</div>
-                <span class="np-more">사례 보기 →</span>
-            </div>
-            <div class="card expandable press tl-card" data-target="audit-modal" tabindex="0" role="button">
-                <span class="tl-no">02</span>
-                <h3>보안 기준 · 감사에 강한 증적</h3>
-                <p class="kw">국가 중요시설 폐쇄망에서 규정과 증적의 무게를 먼저 배웠습니다</p>
-                <div class="tl-case"><span>사례 · 유씨에스시스템</span>(가)급 국가 중요시설 폐쇄망에서 <b>메일·공문·방문까지 승인 체계</b>를 운영하고, 국가 보안감사 지적사항 미처리 0건</div>
-                <span class="np-more">사례 보기 →</span>
-            </div>
-            <div class="card expandable press tl-card" data-target="collab-modal" tabindex="0" role="button">
-                <span class="tl-no">03</span>
-                <h3>사용자 지원 · 현장의 목소리부터</h3>
-                <p class="kw">현장 사람들의 입장에서 먼저 생각합니다</p>
-                <div class="tl-case"><span>사례 · 샤프에비에이션케이</span>사무직 지상조업 투입 4개월, 불만 많던 현장에서 <b>같은 조를 하고 싶은 사람</b>이 되고 이후 IT 지원 우선순위를 현장 기준으로 판단</div>
-                <span class="np-more">사례 보기 →</span>
-            </div>
+        <div class="pt-frame">
+            <div class="pt-bar"><span></span><span></span><span></span><b>샘플 화면 · 타일을 누르면 메뉴 목록이 열립니다</b><a href="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+            <iframe src="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" title="IT 인프라 통합 포털 샘플 화면" loading="lazy"></iframe>
+        </div>
+        <div class="np-actions pt-actions">
+            <a class="np-btn" href="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" target="_blank" rel="noopener">샘플 화면 크게 보기 →</a>
+            <button class="np-btn ghost" type="button" data-target="portal-modal">개발 과정 요약</button>
         </div>
     </section>
 
-    <footer>황준명 · 인프라 / 보안 엔지니어<br><span>사내 화면은 실제 화면이며, 회사명·로고·IP·이름·주소·배치도·랙 정보는 블러 처리하거나 예시 데이터로 바꿨습니다.</span></footer>
+    <footer>황준명 · 인프라 / 보안 엔지니어<br><span>포털 샘플 화면은 실제 메뉴 구성을 그대로 옮기고, 회사명·주소·IP·이름은 예시 값으로 바꿨습니다.</span></footer>
 </div>
 
 <div hidden aria-hidden="true"><button type="button" data-target="audit-modal" tabindex="-1"></button></div>
@@ -1478,7 +1473,7 @@
         <h2>🧭 IT 인프라 포털 · 증적 체계</h2>
         <p class="modal-meta"><span class="when">2026.10.14 ~ 진행 중</span>다이퀘스트 · 기획, 구현, 매뉴얼까지 1인 · AI 바이브 코딩 활용</p>
         <div class="role-banner"><div class="role-icon">🎯</div><div><div class="role-title">왜 만들었나</div><div class="role-desc">약 20년간 인프라 전담 인력이 없던 회사라 요청이 메신저·구두·엑셀로 흩어져 있었고, <strong>누가 언제 무엇을 요청하고 누가 처리했는지 남지 않았습니다.</strong> 모든 요청을 통합계정 로그인 뒤에 두면, 처리하는 것만으로 증적이 쌓입니다.</div></div></div>
-        <figure class="shot2"><img src="https://hwang-junmyeong.github.io/Hwanggg/img/pt/home.webp" alt="인프라 포털 메인 화면" loading="lazy"><span class="bl">회사명·주소 블러</span><figcaption>메인 화면 · IDC, 사무실, 신청서, 매뉴얼, 설치파일 공유서버, 서버 모니터링으로 바로 이동</figcaption></figure>
+        <div class="pt-frame"><div class="pt-bar"><span></span><span></span><span></span><b>샘플 화면 · 메뉴 구성</b><a href="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div><iframe src="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" title="IT 인프라 통합 포털 샘플 화면" loading="lazy"></iframe></div>
         <div class="emo">
             <div><span class="e">🔑</span><b>로그인이 곧 증적</b><p>LDAP 통합계정으로 로그인해야 신청·승인이 가능. 신청자와 처리자가 자동 기록</p></div>
             <div><span class="e">🌐</span><b>사설 IP 자동 부여</b><p>사무실 유선에서 접속하면 장부 기준으로 IP 배정, 설정 파일까지 내려받음</p></div>
@@ -1500,7 +1495,7 @@
             <div class="kpi-card"><div class="kpi-num count-num" data-suffix="개" data-target="162">0개</div><div class="kpi-label">도메인 장부</div></div>
             <div class="kpi-card"><div class="kpi-num count-num" data-suffix="종" data-target="5">0종</div><div class="kpi-label">신청서 전산화</div></div>
         </div>
-        <div style="text-align:center;margin-top:20px"><a class="np-btn" href="https://hwang-junmyeong.github.io/Hwanggg/pf_portal.html">포털 프로젝트 페이지에서 화면별로 보기 →</a></div>
+        <div style="text-align:center;margin-top:20px"><a class="np-btn" href="https://hwang-junmyeong.github.io/Hwanggg/portal_sample.html" target="_blank" rel="noopener">샘플 화면에서 메뉴 보기 →</a></div>
     </div></div>
 </div>
 
