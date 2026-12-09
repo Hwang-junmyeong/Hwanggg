@@ -29,7 +29,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--font-body)}
 .page{position:relative;min-height:100%;overflow:hidden;display:flex;flex-direction:column}
 .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;contain:strict}
 .layer{position:absolute;left:50%;top:115%;width:var(--size,max(2800px,210vmax));aspect-ratio:1;max-width:none;background-position:center;background-size:cover;background-repeat:no-repeat;transform:translate(-50%,-50%) rotate(var(--start,0deg));animation:orbit var(--dur) linear infinite;will-change:transform}
-.dome{--dur:1125s;background-image:url(https://hwang-junmyeong.github.io/Hwanggg/bg-globe.jpg);background-color:var(--ground)}
+.dome{--dur:1125s;background-image:none;background-color:var(--ground)}
 .nebula{--dur:750s;--start:-25deg;--size:max(3200px,240vmax);background-image:url(portal/nebula.png);opacity:.6}
 .stars-s{--dur:450s;--start:40deg;background-image:url(portal/stars-small.png);opacity:.85}
 .stars-b{--dur:250s;--start:-70deg;background-image:url(portal/stars-bright.png)}
@@ -299,7 +299,9 @@ dialog.gatedlg[open]{display:block}
 @media (max-width:640px){dialog.gatedlg{margin:auto;border-radius:20px;max-height:none}}
 
 /* ── 샘플 화면: 가린 내용 ── */
-.nebula,.stars-s,.stars-b,.mountains{display:none}
+.nebula,.stars-s,.stars-b,.mountains,.shade{display:none}
+.dome,.layer{background:var(--ground)!important;animation:none!important}
+body{background:#070b12}
 .brand .logo{display:block;font:700 clamp(26px,3vw,34px)/1 var(--font-body);color:#fff;letter-spacing:.04em}
 </style>
 </head>
@@ -390,7 +392,7 @@ dialog.gatedlg[open]{display:block}
 
 
 <script>
-window.INFRA_LINKS = { idc: "#", kolon: "#", drive: "#", monitoring: "#" };
+window.INFRA_LINKS = { idc: "portal_sample_app.html?site=idc", kolon: "portal_sample_app.html?site=office", drive: "portal_sample_app.html#drive", monitoring: "portal_sample_app.html#monitor" };
 </script>
 <script>
 (function(){
@@ -474,12 +476,18 @@ window.INFRA_LINKS = { idc: "#", kolon: "#", drive: "#", monitoring: "#" };
 document.querySelectorAll('[data-url]').forEach(function(el){ el.textContent = el.getAttribute('data-url')==='drive' ? 'drive.sample.com' : 'grafana.sample.com'; });
 var chip = document.getElementById('userChip');
 if (chip) { chip.hidden = false; chip.querySelector('.who-n').textContent = '홍길동'; var adm = chip.querySelector('.who-adm'); if (adm) adm.hidden = false; }
-document.addEventListener('click', function(e){
-  var a = e.target.closest && e.target.closest('a');
-  if (!a) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  if (a.classList.contains('sub')) { a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); setTimeout(function(){ a.classList.remove('go'); }, 600); }
-}, true);
+// 요청서·매뉴얼·관리자 → 샘플 화면으로 (같은 창)
+document.querySelectorAll('#sub-request a.sub').forEach(function(a){ a.href = 'portal_sample_app.html#req-' + a.getAttribute('data-req'); });
+document.querySelectorAll('#sub-manual a.sub').forEach(function(a){ a.href = 'portal_sample_app.html#manual'; });
+document.querySelectorAll('.lnk').forEach(function(a){ a.removeAttribute('target'); });
+if (chip) { var ad = chip.querySelector('.who-adm'); if (ad) ad.href = 'portal_sample_app.html#admin/requests'; var lo = chip.querySelector('.who-out'); if (lo) lo.addEventListener('click', function(e){ e.preventDefault(); }); }
+// 사무실 메뉴: IP 대역 이름 + 층별 배치도 · 내 사무실 IP 추가
+(function(){ var m = document.getElementById('sub-kolon'); if (!m) return;
+  var ip = m.querySelector('a.sub[data-hash="ip"] span'); if (ip) ip.textContent = '사무실 IP 대역';
+  var last = m.querySelector('a.sub[data-hash="ip"]');
+  [['map','층별 배치도'],['myip','내 사무실 IP']].forEach(function(x, i){ var c = last.cloneNode(true); c.setAttribute('data-hash', x[0]); c.style.setProperty('--i', 4 + i); c.href = 'portal_sample_app.html?site=office#' + x[0]; c.querySelector('span').textContent = x[1]; m.appendChild(c);
+    c.addEventListener('click', function(e){ e.preventDefault(); c.classList.add('go'); setTimeout(function(){ location.href = c.href; }, 260); }); });
+})();
 </script>
 </body>
 </html>

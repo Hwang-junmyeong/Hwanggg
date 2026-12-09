@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAMPLE infra · 샘플 화면</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ── 실제 포털 관리자 화면의 스타일을 그대로 씀 (배경만 단색) ── */
+:root{
+  --ground:#070b12;--panel:#0d141f;--panel-2:#111a27;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.13);
+  --ink:#F3F6F8;--ink-soft:rgba(226,236,242,.74);--ink-mute:rgba(200,215,224,.52);
+  --accent:#7FE6C3;--accent-dim:rgba(127,230,195,.14);
+  --s-new:#9CCBFF;--s-doing:#F5C26B;--s-done:#7FE6C3;--s-rej:#F07D8C;--s-back:#AAB4BD;
+  --font-logo:"Comfortaa",system-ui,sans-serif;--font-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:14px}
+a{color:var(--accent)}
+.mono{font-family:var(--font-mono)}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,11,18,.94);border-bottom:1px solid var(--line)}
+.top-in{max-width:1440px;margin:0 auto;padding:10px clamp(16px,3vw,32px);display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none}
+.brand b{font:700 20px/1 var(--font-body);color:#fff;letter-spacing:.04em}.brand span{font-family:var(--font-logo);font-size:12.5px;font-weight:700;color:var(--accent);line-height:1;margin-right:1px;margin-top:-1px}
+.pdiv{width:1px;height:24px;background:var(--line-2)}
+.ptitle{font-size:15px;font-weight:600}
+.badge-admin{font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(127,230,195,.35)}
+.sp{flex:1}
+.who{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}.who b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(127,230,195,.35);color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.home:hover{background:var(--accent-dim)}
+.tabs{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--line)}
+.tabs a{padding:11px 14px;font-size:13.5px;color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1440px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 60px;display:flex;flex-direction:column;gap:16px}
+h1.vt{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.vsub{margin:-8px 0 0;color:var(--ink-mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.stat:hover{border-color:var(--line-2)}
+.stat[aria-pressed="true"]{border-color:rgba(127,230,195,.55);background:linear-gradient(160deg,rgba(127,230,195,.1),transparent 70%),var(--panel)}
+.stat small{font-size:12.5px;color:var(--ink-mute)}
+.stat b{font-family:var(--font-mono);font-size:26px;font-weight:500;letter-spacing:-.02em}
+.stat.warn b{color:var(--s-doing)}.stat.new b{color:var(--s-new)}.stat.bad b{color:var(--s-rej)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.kinds{display:inline-flex;padding:3px;border-radius:12px;border:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.kinds button{border:0;background:transparent;padding:7px 13px;border-radius:9px;color:var(--ink-soft);cursor:pointer;font-size:13px;white-space:nowrap}
+.kinds button[aria-pressed="true"]{background:var(--accent-dim);color:var(--accent);font-weight:600}
+select,.search input,textarea,.fi{background:var(--panel);border:1px solid var(--line-2);border-radius:10px;color:var(--ink);font:inherit;font-size:13.5px}
+select{min-height:38px;padding:0 12px}
+.search{position:relative;flex:1;min-width:200px;max-width:380px}
+.search input{width:100%;min-height:38px;padding:0 12px 0 34px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-mute)}
+select:focus,.search input:focus,textarea:focus,.fi:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(127,230,195,.15)}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-soft);cursor:pointer;font-size:13px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.danger{color:var(--s-rej);border-color:rgba(240,125,140,.4);background:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#03130E;font-weight:700}
+.count{font-size:12.5px;color:var(--ink-mute)}
+.tbl-wrap{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;z-index:2;background:var(--panel-2);text-align:left;font-size:12px;font-weight:500;color:var(--ink-mute);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .15s}
+tbody tr.click{cursor:pointer}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+tbody tr.sel{background:rgba(127,230,195,.07);box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr:last-child td{border-bottom:0}
+td.no,td.ip{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+td.dt{font-family:var(--font-mono);font-size:12px;color:var(--ink-mute);white-space:nowrap}
+td.who-c b{display:block;font-weight:600}td.who-c small{color:var(--ink-mute);font-size:12px}
+td.sum{color:var(--ink-soft);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.end{font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+td.end.soon{color:var(--s-doing)}td.end.past{color:var(--s-rej)}
+.kind-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--ink-soft);white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-접수{color:var(--s-new)}.st-처리중,.st-만료임박,.st-미회신,.st-필요{color:var(--s-doing)}.st-완료,.st-사용중,.st-계속사용,.st-ok{color:var(--s-done)}.st-반려,.st-만료비활성화필요,.st-down,.st-fail,.st-담당자모름{color:var(--s-rej)}.st-회수,.st-비활성화됨,.st-반납{color:var(--s-back)}.st-warn{color:var(--s-doing)}
+.empty{padding:48px 16px;text-align:center;color:var(--ink-mute)}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(2,4,8,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:31;top:0;right:0;bottom:0;width:min(620px,100vw);background:linear-gradient(170deg,rgba(127,230,195,.05),transparent 30%),#09101A;border-left:1px solid rgba(127,230,195,.22);box-shadow:-30px 0 80px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.d-h{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.d-h .t{flex:1;min-width:0}.d-h .t small{font-family:var(--font-mono);font-size:12px;color:var(--ink-mute)}.d-h h2{margin:2px 0 4px;font-size:19px;font-weight:600}
+.x{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink-mute);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.d-b{flex:1;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.sec h3{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.rv{display:grid;grid-template-columns:132px 1fr;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rv dt,.rv dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13.5px}
+.rv dt{color:var(--ink-mute);background:rgba(255,255,255,.025)}.rv dd{white-space:pre-line;word-break:break-word}
+.rv dt:last-of-type,.rv dd:last-of-type{border-bottom:0}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line-2);display:flex;flex-direction:column;gap:10px}
+.tl li{position:relative;font-size:13px;color:var(--ink-soft)}
+.tl li::before{content:"";position:absolute;left:-19px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--panel);border:2px solid var(--ink-mute)}
+.tl li.c-완료::before{border-color:var(--s-done)}.tl li.c-반려::before{border-color:var(--s-rej)}.tl li.c-처리중::before{border-color:var(--s-doing)}.tl li.c-접수::before{border-color:var(--s-new)}
+.tl .when{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-mute)}
+.tl .memo{display:block;margin-top:3px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.04);color:var(--ink);white-space:pre-line}
+.act{padding:16px 20px 18px;border-top:1px solid var(--line);background:rgba(5,8,13,.6);display:flex;flex-direction:column;gap:10px}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.segs button{min-height:36px;border-radius:9px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:13px;color:var(--ink-soft)}
+.segs button[aria-pressed="true"]{font-weight:700;border-color:currentColor;background:rgba(255,255,255,.05)}
+.segs button[data-s="접수"][aria-pressed="true"]{color:var(--s-new)}.segs button[data-s="처리중"][aria-pressed="true"]{color:var(--s-doing)}.segs button[data-s="완료"][aria-pressed="true"]{color:var(--s-done)}.segs button[data-s="반려"][aria-pressed="true"]{color:var(--s-rej)}.segs button[data-s="회수"][aria-pressed="true"]{color:var(--s-back)}
+textarea{width:100%;min-height:72px;padding:10px 12px;resize:vertical;line-height:1.5}
+.act-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.amsg{flex:1;font-size:12.5px;color:var(--ink-mute);min-width:120px}.amsg.err{color:var(--s-rej)}.amsg.ok{color:var(--accent)}
+.act[hidden],[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:#12202A;border:1px solid rgba(127,230,195,.35);font-size:13px;transition:all .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ptitle,.pdiv,.who b{display:none}.rv{grid-template-columns:1fr}}
+/* 랙 */
+.racks{display:flex;gap:18px;overflow-x:auto;padding-bottom:6px}
+.rack{flex:none;width:260px;border:1px solid var(--line-2);border-radius:12px;background:#0a0f18;padding:10px}
+.rack h4{margin:0 0 8px;font:600 13px var(--font-mono);color:var(--ink-soft);display:flex;justify-content:space-between}
+.rk{position:relative;height:calc(42 * 18px);border:1px solid var(--line);border-radius:6px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.03) 0 17px,transparent 17px 18px)}
+.dev{position:absolute;left:4px;right:4px;border-radius:4px;border:1px solid rgba(127,230,195,.35);background:linear-gradient(90deg,rgba(127,230,195,.16),rgba(127,230,195,.06));font:500 11px/1 var(--font-mono);color:var(--ink);display:flex;align-items:center;gap:6px;padding:0 6px;cursor:pointer;overflow:hidden;white-space:nowrap}
+.dev::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--s-done);flex:none}
+.dev.warn{border-color:rgba(245,194,107,.5);background:linear-gradient(90deg,rgba(245,194,107,.18),rgba(245,194,107,.05))}.dev.warn::before{background:var(--s-doing)}
+.dev.down{border-color:rgba(240,125,140,.55);background:linear-gradient(90deg,rgba(240,125,140,.2),rgba(240,125,140,.05))}.dev.down::before{background:var(--s-rej);animation:blink 1s infinite}
+.dev.net{border-color:rgba(156,203,255,.4);background:linear-gradient(90deg,rgba(156,203,255,.16),rgba(156,203,255,.05))}.dev.net::before{background:var(--s-new)}
+.dev:hover{filter:brightness(1.25)}
+@keyframes blink{50%{opacity:.2}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-mute)}
+/* IP 대역 */
+.ipgrid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.ipc{aspect-ratio:1.6;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02);font:500 10.5px var(--font-mono);color:var(--ink-mute);display:flex;align-items:center;justify-content:center;cursor:default}
+.ipc.used{background:rgba(127,230,195,.14);border-color:rgba(127,230,195,.35);color:var(--ink);cursor:pointer}
+.ipc.old{background:rgba(240,125,140,.16);border-color:rgba(240,125,140,.45);color:var(--ink);cursor:pointer}
+.ipc.rsv{background:rgba(156,203,255,.1);border-color:rgba(156,203,255,.3);color:var(--s-new)}
+.ipc.sel{outline:2px solid var(--accent)}
+@media (max-width:700px){.ipgrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+/* 배치도 */
+.floor{display:grid;gap:8px}
+.seat{border:1px solid var(--line);border-radius:10px;background:var(--panel-2);padding:9px 10px;font-size:12.5px;cursor:pointer;min-height:62px}
+.seat b{display:block;font-size:13px}.seat small{font-family:var(--font-mono);color:var(--ink-mute);font-size:11px}
+.seat.me{border-color:var(--accent);background:linear-gradient(160deg,rgba(127,230,195,.14),var(--panel-2))}
+.seat.empty{border-style:dashed;color:var(--ink-mute);background:transparent}
+.seat .n{float:right;font:500 10.5px var(--font-mono);color:var(--ink-mute)}
+.aisle{grid-column:1/-1;height:10px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 8px,transparent 8px 16px)}
+/* 신청서 폼 (실제 포털 신청서 창 스타일) */
+.req{max-width:840px;margin:0 auto;width:100%;border:1px solid rgba(127,230,195,.28);border-radius:22px;background:linear-gradient(170deg,rgba(127,230,195,.07),#09101A 30%);overflow:hidden}
+.req-h{display:flex;align-items:center;gap:14px;padding:22px 24px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.req-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--accent);background:rgba(127,230,195,.12);border:1px solid rgba(127,230,195,.3);font-size:20px;flex:none}
+.req-h h2{margin:0;font-size:20px;font-weight:700}.req-h p{margin:3px 0 0;font-size:13px;color:var(--ink-mute)}
+.req-b{padding:8px 24px 18px}
+.grp{padding:16px 0 6px}.grp+.grp{border-top:1px solid rgba(255,255,255,.06)}
+.grp h3{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}.fld.full{grid-column:1/-1}
+.lbl{font-size:13px;font-weight:500;color:var(--ink-soft)}.lbl i{font-style:normal;color:var(--accent)}
+.fi{width:100%;min-height:44px;padding:10px 12px;border-radius:11px}
+.fi[readonly]{color:var(--ink-mute);font-family:var(--font-mono);background:rgba(255,255,255,.02)}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg2 label{position:relative}.seg2 input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg2 span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:14px;color:var(--ink-soft);cursor:pointer}
+.seg2 input:checked+span{background:rgba(127,230,195,.16);border-color:rgba(127,230,195,.6);color:var(--ink);font-weight:600}
+.notice{grid-column:1/-1;border-radius:14px;border:1px solid rgba(233,196,106,.28);background:rgba(233,196,106,.06);padding:12px 16px;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.notice b{color:#F1D58E}
+.req-f{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.18)}
+.rbtn{min-height:42px;padding:0 20px;border-radius:999px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.rbtn.primary{border:1px solid #3FC6A0;background:#3FC6A0;color:#03130E}.rbtn.ghost{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink-soft);text-decoration:none;display:inline-flex;align-items:center}
+.okhead{display:flex;gap:14px;align-items:center;margin:18px 0}
+.okico{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#03130E;background:var(--accent);font-size:22px;font-weight:700}
+.okhead h3{margin:0;font-size:17px}.okhead p{margin:3px 0 0;font-size:13px;color:var(--ink-mute)}
+/* 매뉴얼 */
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(127,230,195,.4);color:var(--accent);display:flex;align-items:center;justify-content:center;font:600 14px var(--font-mono)}
+.step h4{margin:4px 0 6px;font-size:15px}.step p{margin:0;color:var(--ink-soft);line-height:1.7}
+.mock{margin-top:10px;border:1px solid var(--line-2);border-radius:10px;background:#0a0f18;padding:12px 14px;font:12.5px/1.8 var(--font-mono);color:var(--ink-soft)}
+/* 모니터링 */
+.panel{border:1px solid var(--line);border-radius:12px;background:#0b111b;padding:14px}
+.panel h4{margin:0 0 8px;font-size:12.5px;color:var(--ink-mute);font-weight:500}
+.big{font:500 30px var(--font-mono)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:60px}
+.spark i{flex:1;background:linear-gradient(180deg,var(--accent),rgba(127,230,195,.2));border-radius:2px 2px 0 0}
+.spark.warn i{background:linear-gradient(180deg,#F5C26B,rgba(245,194,107,.2))}
+.myip{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.myip .addr{font:500 34px var(--font-mono);color:var(--accent)}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-soft)}
+.files td:first-child{font-weight:500}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="portal_sample.html" aria-label="포털 홈"><b>SAMPLE</b><span>infra</span></a>
+    <span class="pdiv" aria-hidden="true"></span><span class="ptitle" id="ptitle"></span><span class="badge-admin" id="badge" hidden>ADMIN</span>
+    <span class="sp"></span>
+    <span class="who"><b>홍길동</b><span class="pill">IT인프라팀</span></span>
+    <a class="home" href="portal_sample.html">⌂ 포털 홈</a>
+  </div>
+  <nav class="tabs" id="tabs" hidden></nav>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-h"><div class="t"><small id="dNo"></small><h2 id="dTitle"></h2><span id="dSt"></span></div><button type="button" class="x" id="dClose" aria-label="닫기">✕</button></div>
+  <div class="d-b" id="dBody"></div>
+  <div class="act" id="act" hidden>
+    <div class="segs"><button type="button" data-s="접수">접수</button><button type="button" data-s="처리중">처리중</button><button type="button" data-s="완료">완료</button><button type="button" data-s="반려">반려</button><button type="button" data-s="회수">회수</button></div>
+    <textarea id="memo" placeholder="처리 메모 (예: VM 10.0.100.87 할당 / VPN 그룹 VPN_dev37 추가) — 신청자 결과 메일에 함께 나가요"></textarea>
+    <div class="act-f"><span class="amsg" id="amsg"></span><button type="button" class="btn primary" id="save">저장</button></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="portal_sample_data.js"></script>
+<script>
+(function(){
+var P=window.PS,E=P.esc,$=function(id){return document.getElementById(id);},M=$('main');
+var site=(new URLSearchParams(location.search).get('site'))||'idc';
+var ADMIN_TABS=[['requests','신청서 관리'],['logs','로그'],['assets','장비 관리'],['cleanup','연말 서버 정리'],['officeip','사무실 IP'],['domains','도메인'],['extvpn','외부 VPN'],['admins','관리자']];
+var tt;function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on');},2200);}
+function st(s){return'<span class="st st-'+E(String(s).replace(/[\s·()]/g,''))+'">'+E(s)+'</span>';}
+function search(ph,id){return'<label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="'+id+'" type="search" placeholder="'+E(ph)+'"></label>';}
+function rvHtml(rows){return'<dl class="rv">'+rows.map(function(r){return'<dt>'+E(r[0])+'</dt><dd>'+E(r[1])+'</dd>';}).join('')+'</dl>';}
+/* drawer */
+var drawer=$('drawer'),scrim=$('scrim'),cur=null,pick=null;
+function openD(no,title,stHtml,body,actFor){$('dNo').textContent=no;$('dTitle').textContent=title;$('dSt').innerHTML=stHtml||'';$('dBody').innerHTML=body;$('act').hidden=!actFor;cur=actFor||null;
+  if(cur){pick=cur.status;mark();$('memo').value='';$('amsg').textContent='';}
+  drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');}
+function closeD(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');cur=null;document.querySelectorAll('tr.sel').forEach(function(t){t.classList.remove('sel');});}
+$('dClose').onclick=closeD;scrim.onclick=closeD;document.addEventListener('keydown',function(e){if(e.key==='Escape')closeD();});
+function mark(){document.querySelectorAll('.segs button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===pick?'true':'false');});}
+document.querySelectorAll('.segs button').forEach(function(b){b.onclick=function(){pick=b.getAttribute('data-s');mark();};});
+$('save').onclick=function(){if(!cur)return;var memo=$('memo').value.trim();
+  if(pick===cur.status&&!memo){$('amsg').textContent='상태를 바꾸거나 메모를 적어 주세요.';$('amsg').className='amsg err';return;}
+  if(pick==='반려'&&!memo){$('amsg').textContent='반려 사유를 메모에 적어 주세요.';$('amsg').className='amsg err';return;}
+  var now=nowStr(),h=(cur.history||[]).concat([{at:now,status:pick,by:'홍길동',memo:memo}]);
+  P.saveOver(cur.no,{status:pick,handler:'홍길동',history:h});cur.status=pick;cur.history=h;cur.handler='홍길동';
+  reqDetail(cur);$('amsg').textContent='저장했어요'+((pick==='완료'||pick==='반려')?' · 신청자에게 결과 메일 보냄 (샘플)':'');$('amsg').className='amsg ok';if(view==='admin/requests')renderReqRows();};
+function nowStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+
+/* ── 데이터: 사무실 쪽 장비 ── */
+var OFFICE_RACK={name:'서버실 RACK-01',items:[{host:'OFFICE-FW-01',ip:'10.20.0.1',u:41,h:1,os:'Sophos XGS (방화벽)',use:'사무실 방화벽 · IDC IPsec',owner:'홍길동',status:'ok',net:1},{host:'OFFICE-SW-CORE',ip:'10.20.0.2',u:39,h:1,os:'L3 스위치',use:'코어 스위치',owner:'홍길동',status:'ok',net:1},{host:'OFFICE-SW-03F',ip:'10.20.0.3',u:38,h:1,os:'L2 스위치',use:'3층 스위치',owner:'홍길동',status:'ok',net:1},{host:'OFFICE-SW-04F',ip:'10.20.0.4',u:37,h:1,os:'L2 스위치',use:'4층 스위치',owner:'홍길동',status:'warn',net:1},{host:'OFFICE-AP-CTRL',ip:'10.20.0.5',u:35,h:1,os:'무선 컨트롤러',use:'사내 와이파이',owner:'홍길동',status:'ok',net:1},{host:'OFFICE-NAS-01',ip:'10.20.0.10',u:30,h:2,os:'Rocky 9.4',use:'사내 드라이브 (Nextcloud 8TB)',owner:'홍길동',status:'ok'},{host:'OFFICE-LDAP-01',ip:'10.20.0.11',u:27,h:1,os:'Rocky 9.4',use:'통합계정 (LDAP)',owner:'홍길동',status:'ok'},{host:'OFFICE-PORTAL',ip:'10.20.0.12',u:26,h:1,os:'Ubuntu 24.04 · Docker',use:'IT 인프라 포털',owner:'홍길동',status:'ok'},{host:'OFFICE-MON-01',ip:'10.20.0.13',u:25,h:1,os:'Ubuntu 22.04',use:'Grafana · Zabbix',owner:'김샘플',status:'ok'},{host:'OFFICE-UPS',ip:'-',u:4,h:3,os:'UPS 3kVA',use:'무정전 전원',owner:'홍길동',status:'ok',net:1}]};
+function siteServers(){return site==='office'?OFFICE_RACK.items:P.servers;}
+function siteRacks(){return site==='office'?[{name:OFFICE_RACK.name,items:OFFICE_RACK.items}]:P.racks;}
+var siteName=site==='office'?'샘플빌딩 2차':'IDC';
+
+function srvDetail(s){openD(s.ip,s.host,st(s.status==='ok'?'정상':s.status==='warn'?'경고':'장애').replace('st-정상','st-ok').replace('st-경고','st-warn').replace('st-장애','st-down'),
+  '<div class="sec"><h3>서버 정보</h3>'+rvHtml([['호스트',s.host],['IP',s.ip],['위치',(s.rack||OFFICE_RACK.name)+' · '+s.u+'U'+(s.h>1?' ('+s.h+'U)':'')],['OS',s.os],['용도',s.use],['담당자',s.owner+(s.dept?' · '+s.dept:'')]].concat(s.cpu?[['사양','CPU '+s.cpu+'C · 메모리 '+s.mem+'GB · 디스크 '+s.disk]]:[]).concat(s.vms?[['VM',s.vms+'대 운영 중']]:[]))+'</div>'
+  +'<div class="sec"><h3>Zabbix 상태 (샘플)</h3>'+rvHtml([['CPU',(s.status==='warn'?'87%':'23%')],['메모리',(s.status==='warn'?'91%':'48%')],['디스크',(s.status==='down'?'응답 없음':'62%')],['마지막 수집',s.status==='down'?'12분 전':'1분 전']])+'</div>'
+  +'<div class="sec"><h3>변경 이력</h3><ul class="tl"><li class="c-완료"><span class="when">2026-11-12 14:00</span> · 담당자 확인 · '+E(s.owner)+'<span class="memo">연말 서버 정리: 계속 사용</span></li><li class="c-접수"><span class="when">2026-10-03 10:20</span> · 자산대장 재작성 · 홍길동</li></ul></div>');}
+
+/* ── 화면들 ── */
+var V={};
+V.rack=function(){
+  var racks=siteRacks();
+  M.innerHTML='<h1 class="vt">'+E(siteName)+' · 랙 레이아웃</h1><p class="vsub">랙 정면도와 서버 상태(Zabbix)를 한 화면에. 장비를 누르면 상세가 열려요.</p>'
+  +'<div class="legend"><span>'+st('정상').replace('st-정상','st-ok')+'</span><span>'+st('경고').replace('st-경고','st-warn')+'</span><span>'+st('장애').replace('st-장애','st-down')+'</span>'+(site==='office'?'<span style="color:var(--s-new)">● 네트워크 장비</span>':'')+'</div>'
+  +'<div class="racks">'+racks.map(function(r,ri){return'<div class="rack"><h4><span>'+E(r.name)+'</span><span>'+r.items.length+'대</span></h4><div class="rk">'+r.items.map(function(s,i){var top=(42-s.u-s.h+1)*18;return'<div class="dev '+(s.status!=='ok'?s.status:'')+(s.net?' net':'')+'" style="top:'+top+'px;height:'+(s.h*18-2)+'px" data-r="'+ri+'" data-i="'+i+'" title="'+E(s.host)+'">'+E(s.host)+'</div>';}).join('')+'</div></div>';}).join('')+'</div>';
+  M.querySelectorAll('.dev').forEach(function(d){d.onclick=function(){srvDetail(racks[+d.dataset.r].items[+d.dataset.i]);};});
+};
+V.srv=function(){
+  var list=siteServers();
+  M.innerHTML='<h1 class="vt">'+E(siteName)+' · 서버 목록</h1><p class="vsub">서버마다 담당자·용도·OS·IP를 한 줄로. 담당자 없는 서버가 바로 보여요.</p>'
+  +'<div class="bar">'+search('호스트·IP·담당자·용도 검색','q')+'<span class="sp"></span><span class="count" id="cnt"></span><button class="btn" id="csv">엑셀(CSV)</button></div>'
+  +'<div class="tbl-wrap"><table><thead><tr><th>호스트</th><th>IP</th><th>위치</th><th>OS</th><th>용도</th><th>담당자</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table></div>';
+  function r(){var q=$('q').value.trim().toLowerCase();var l=list.filter(function(s){return!q||[s.host,s.ip,s.owner,s.use,s.os].join(' ').toLowerCase().indexOf(q)>=0;});$('cnt').textContent=l.length+'대';
+    $('rows').innerHTML=l.map(function(s,i){return'<tr class="click" data-i="'+list.indexOf(s)+'"><td><b>'+E(s.host)+'</b></td><td class="ip">'+E(s.ip)+'</td><td class="dt">'+E((s.rack||'RACK-01')+' · '+s.u+'U')+'</td><td>'+E(s.os)+'</td><td class="sum">'+E(s.use)+'</td><td>'+E(s.owner)+'</td><td>'+st(s.status==='ok'?'정상':s.status==='warn'?'경고':'장애').replace('st-정상','st-ok').replace('st-경고','st-warn').replace('st-장애','st-down')+'</td></tr>';}).join('');}
+  r();$('q').oninput=r;$('rows').onclick=function(e){var tr=e.target.closest('tr');if(tr){tr.classList.add('sel');srvDetail(list[+tr.dataset.i]);}};$('csv').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};
+};
+V.ip=function(){
+  var office=site==='office',pre=office?'10.20.1.':'10.0.100.',used={};
+  if(office)P.seats.filter(function(s){return s.ip.indexOf('10.20.1.')===0;}).forEach(function(s){used[+s.ip.split('.')[3]]={host:s.pc,owner:s.name,os:'Windows 11',use:s.floor+' '+s.no+'번 자리',until:'상시'};});
+  else P.vms.forEach(function(v){used[+v.ip.split('.')[3]]=v;});
+  M.innerHTML='<h1 class="vt">'+E(siteName)+' · '+(office?'사무실 3층 IP 대역 (10.20.1.0/24)':'VM · 100대역 (10.0.100.0/24)')+'</h1><p class="vsub">장부 기준으로 쓰는 IP와 빈 IP를 한눈에. 새 IP는 빈 칸에서만 자동 배정돼요.</p>'
+  +'<div class="stats"><div class="stat"><small>사용 중</small><b>'+Object.keys(used).length+'</b></div><div class="stat"><small>빈 IP</small><b>'+(244-Object.keys(used).length)+'</b></div><div class="stat"><small>예약 (게이트웨이 등)</small><b>10</b></div><div class="stat bad"><small>'+(office?'장부와 다름':'지원 종료 OS')+'</small><b>'+(office?2:P.vms.filter(function(v){return/지원 종료/.test(v.os);}).length)+'</b></div><div class="stat"><small>대역</small><b style="font-size:16px">'+pre+'0/24</b></div></div>'
+  +'<div class="legend"><span style="color:var(--accent)">■ 사용 중</span><span style="color:var(--s-new)">■ 예약</span>'+(office?'':'<span style="color:var(--s-rej)">■ 지원 종료 OS</span>')+'<span>□ 빈 IP</span></div>'
+  +'<div class="card"><div class="ipgrid">'+Array.from({length:254},function(_,i){var n=i+1,u=used[n];return'<div class="ipc '+(n<=10?'rsv':u?(/지원 종료/.test(u.os)?'old':'used'):'')+'" data-n="'+n+'" title="'+pre+n+(u?' · '+E(u.host):'')+'">'+n+'</div>';}).join('')+'</div></div>';
+  M.querySelectorAll('.ipc.used,.ipc.old').forEach(function(c){c.onclick=function(){M.querySelectorAll('.ipc.sel').forEach(function(x){x.classList.remove('sel');});c.classList.add('sel');var u=used[+c.dataset.n];
+    openD(pre+c.dataset.n,u.host,st('사용중').replace('사용중','사용 중'),'<div class="sec"><h3>IP 정보</h3>'+rvHtml([['IP',pre+c.dataset.n],['호스트',u.host],['담당자',u.owner],['OS',u.os],['용도',u.use]].concat(u.parent?[['호스트 서버',u.parent]]:[]).concat([['사용 기간',u.until||'상시']]))+'</div>');};});
+};
+V.map=function(){
+  var f=0;
+  function draw(){var fl=P.floors[f],seats=P.seats.filter(function(s){return s.floor===fl.name;}),cols=Math.ceil(fl.seats/fl.rows);
+    $('fl').innerHTML='<div class="floor" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+seats.map(function(s,i){return(i>0&&i%(cols*2)===0?'<div class="aisle"></div>':'')+'<div class="seat'+(s.name==='홍길동'?' me':'')+(s.name?'':' empty')+'" data-i="'+P.seats.indexOf(s)+'"><span class="n">'+s.no+'</span>'+(s.name?'<b>'+E(s.name)+'</b><small>'+E(s.ip)+'</small>':'빈 자리')+'</div>';}).join('')+'</div>';
+    $('fl').querySelectorAll('.seat:not(.empty)').forEach(function(d){d.onclick=function(){var s=P.seats[+d.dataset.i];openD(s.floor+' · '+s.no+'번 자리',s.name,'','<div class="sec"><h3>자리 정보</h3>'+rvHtml([['사용자',s.name],['자리',s.floor+' '+s.no+'번'],['PC',s.pc],['고정 IP',s.ip],['네트워크','유선 · 3층 스위치 '+(s.no%24+1)+'번 포트']])+'</div><div class="sec"><h3>할 수 있는 것</h3><div class="act-f"><button class="btn" onclick="this.textContent=\'자리 이동 요청 보냄 (샘플)\'">자리 이동 요청</button><button class="btn danger" onclick="this.textContent=\'퇴사 신고 접수 (샘플)\'">퇴사 신고</button></div></div>');};});
+    document.querySelectorAll('#ftab button').forEach(function(b,i){b.setAttribute('aria-pressed',i===f?'true':'false');});}
+  M.innerHTML='<h1 class="vt">샘플빌딩 2차 · 층별 배치도</h1><p class="vsub">자리·PC·고정 IP를 층별로. 공사·장애 때 업체와 같은 화면을 보며 위치를 맞춰요. 내 자리는 초록색이에요.</p>'
+   +'<div class="bar"><div class="kinds" id="ftab">'+P.floors.map(function(x,i){return'<button type="button" data-f="'+i+'">'+E(x.name)+'</button>';}).join('')+'</div><span class="sp"></span><button class="btn" onclick="this.textContent=\'자리 확인 완료 (샘플)\'">✔ 내 자리 확인</button></div><div class="card" id="fl"></div>';
+  document.querySelectorAll('#ftab button').forEach(function(b){b.onclick=function(){f=+b.dataset.f;draw();};});draw();
+};
+V.myip=function(){
+  M.innerHTML='<h1 class="vt">내 사무실 IP</h1><p class="vsub">사무실 유선에서 포털에 들어오면 지금 PC의 IP를 장부와 대조해요. 새 IP 받기·변경·추가·반납과 설정 파일 내려받기를 여기서 합니다.</p>'
+   +'<div class="card"><div class="myip"><div><small style="color:var(--ink-mute)">현재 이 PC는</small><div class="addr">10.20.1.101</div></div><div>'+rvHtml([['장부 상태','사용 중 · 홍길동 (3층 301호 1번 자리)'],['배정 방식','포털 배정 · 상시 사용'],['게이트웨이','10.20.1.1'],['DNS','10.20.0.11, 10.20.0.12']])+'</div></div></div>'
+   +'<div class="grid4" id="ipact"><button class="stat" data-a="신규 배정"><small>처음 받기</small><b style="font-size:17px">🆕 신규 신청</b></button><button class="stat" data-a="변경"><small>자리 이동 등</small><b style="font-size:17px">🔁 변경 신청</b></button><button class="stat" data-a="추가 배정"><small>장비 추가 (기간)</small><b style="font-size:17px">➕ 추가 신청</b></button><button class="stat" data-a="반납"><small>쓰지 않을 때</small><b style="font-size:17px">↩ 반납</b></button></div>'
+   +'<div class="card"><h3>IP 설정 파일</h3><p style="color:var(--ink-soft);margin:0 0 10px">관리자 권한으로 실행하면 이 PC에 배정된 고정 IP가 자동으로 설정돼요.</p><button class="btn" id="bat">⬇ ip-설정.bat 내려받기</button></div>'
+   +'<div class="card"><h3>내 IP 기록</h3><ul class="tl"><li class="c-완료"><span class="when">2026-10-21 09:14</span> · 신규 배정 · 10.20.1.101</li><li class="c-접수"><span class="when">2026-10-20 18:02</span> · 신규 신청 · 3층 301호 1번 자리</li></ul></div>';
+  M.querySelectorAll('#ipact .stat').forEach(function(b){b.onclick=function(){var a=b.dataset.a;toast(a==='반납'?'반납 신청이 접수됐어요 (샘플)':a+' 신청이 접수됐어요 · 빈 IP 10.20.1.'+(120+Math.floor(Math.random()*30))+' 예정 (샘플)');};});
+  $('bat').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};
+};
+/* 신청서 */
+var FORMS={
+ account:{t:'통합계정 신청',e:'👤',d:'입사자·협력사 인력의 통합계정(LDAP)을 신청해요. 처리되면 안내 메일이 자동으로 나가요.',g:[['대상자',[['이름','text','신입샘플',1],['구분','seg',['직원','협력사 인력','인턴']],['부서','text','기술지원팀'],['입사일','date','2026-12-15'],['회사 메일','text','new.sample@sample.com',0,1]]],['권한',[['필요한 시스템','seg',['포털','사내 드라이브','VPN','Grafana']],['비고','area','팀 공유 폴더 권한 필요']]]]},
+ firewall:{t:'방화벽 오픈 신청',e:'🛡️',d:'출발지·목적지·포트·기간을 적어 주세요. 기간이 끝나면 규칙을 회수해요.',g:[['규칙',[['출발지 IP','text','10.0.100.44'],['목적지','text','api.partner-sample.com'],['포트','text','TCP 443'],['방향','seg',['내부 → 외부','외부 → 내부']]]],['기간 · 사유',[['시작일','date','2026-12-10'],['종료일','date','2026-12-31'],['사유','area','외부 API 연동 테스트',1]]]],note:'<b>안내</b> · 외부 → 내부 오픈은 보안 검토 후 처리돼요. 상시 오픈은 받지 않아요.'},
+ vm:{t:'VM 서버 신청',e:'🖥️',d:'표준 OS 템플릿 중에서만 골라 주세요. IP는 장부 기준으로 자동 배정돼요.',g:[['서버',[['OS 템플릿','seg',['Rocky 9.4','Rocky 8.10','Ubuntu 22.04','Ubuntu 24.04']],['CPU','sel',['4','8','16']],['메모리 (GB)','sel',['16','32','64']],['디스크 (GB)','sel',['100','200','500']],['도메인 (선택)','text','demo-sample.sample.com']]],['용도 · 기간',[['용도','text','챗봇 데모 시연',1],['사용 기간','text','2026-12-10 ~ 2027-01-31']]]],note:'<b>안내</b> · 계정 정보는 메일로 보내지 않아요. 처리되면 포털에서 비밀번호를 한 번 더 넣고 확인해요.'},
+ vpn:{t:'VPN 계정 신청',e:'🔐',d:'공용 계정 없이 개인 계정·승인제로 운영해요. 외부 고객사 계정은 최대 6개월이에요.',g:[['구분',[['계정 종류','seg',['직원 개인 계정','외부 고객사 접속']],['접속 대상','text','IDC 10.0.100.0/24']]],['기간 · 사유',[['사용 기간','text','2026-12-10 ~ 2027-03-09'],['사유','area','고객사 PoC 서버 원격 점검',1]]]]}
+};
+function reqView(k){
+  var f=FORMS[k];
+  function fld(x){var id='f'+Math.random().toString(36).slice(2,7),lab='<span class="lbl">'+E(x[0])+(x[3]?' <i>*</i>':'')+'</span>';
+    if(x[1]==='seg')return'<div class="fld full">'+lab+'<div class="seg2">'+x[2].map(function(o,i){return'<label><input type="'+(x[0]==='필요한 시스템'?'checkbox':'radio')+'" name="'+id+'" value="'+E(o)+'"'+(i===0?' checked':'')+'><span>'+E(o)+'</span></label>';}).join('')+'</div></div>';
+    if(x[1]==='sel')return'<div class="fld">'+lab+'<select class="fi" data-l="'+E(x[0])+'">'+x[2].map(function(o,i){return'<option'+(i===1?' selected':'')+'>'+E(o)+'</option>';}).join('')+'</select></div>';
+    if(x[1]==='area')return'<div class="fld full">'+lab+'<textarea class="fi" data-l="'+E(x[0])+'">'+E(x[2])+'</textarea></div>';
+    return'<div class="fld">'+lab+'<input class="fi" type="'+(x[1]==='date'?'date':'text')+'" data-l="'+E(x[0])+'" value="'+E(x[2])+'"'+(x[4]?' readonly':'')+'></div>';}
+  M.innerHTML='<form class="req" id="rf"><div class="req-h"><div class="req-ico">'+f.e+'</div><div><h2>'+E(f.t)+'</h2><p>'+E(f.d)+'</p></div></div><div class="req-b" id="rb">'
+   +'<div class="grp"><h3>신청자 · 로그인 계정에서 자동 입력</h3><div class="fgrid"><div class="fld"><span class="lbl">이름</span><input class="fi" readonly value="홍길동"></div><div class="fld"><span class="lbl">회사 메일</span><input class="fi" readonly value="gildong.hong@sample.com"></div></div></div>'
+   +f.g.map(function(g){return'<div class="grp"><h3>'+E(g[0])+'</h3><div class="fgrid">'+g[1].map(fld).join('')+(g===f.g[f.g.length-1]&&f.note?'<div class="notice">'+f.note+'</div>':'')+'</div></div>';}).join('')
+   +'</div><div class="req-f"><span class="amsg" style="flex:1">접수번호는 제출할 때 자동으로 정해져요.</span><a class="rbtn ghost" href="portal_sample.html">취소</a><button class="rbtn primary" type="submit">신청하기</button></div></form>'
+   +'<div class="card" style="max-width:840px;margin:0 auto;width:100%"><h3>내 신청 내역</h3><div id="mine"></div></div>';
+  mine();
+  $('rf').onsubmit=function(e){e.preventDefault();
+    var rows=[['신청자','홍길동 (gildong.hong)']];
+    $('rb').querySelectorAll('.seg2').forEach(function(s){var v=[].slice.call(s.querySelectorAll('input:checked')).map(function(i){return i.value;}).join(', ');rows.push([s.parentNode.querySelector('.lbl').textContent.replace(' *',''),v]);});
+    $('rb').querySelectorAll('[data-l]').forEach(function(i){if(!i.readOnly)rows.push([i.dataset.l,i.value]);});
+    var no=P.nextNo(k),now=nowStr(),sum=rows.slice(1,4).map(function(r){return r[1];}).join(' · ');
+    P.addRequest({no:no,kind:k,created:now,name:'홍길동',dept:'IT인프라팀',status:'접수',end:'',summary:sum,rows:rows,history:[{at:now,status:'접수',by:'홍길동'}]});
+    $('rb').innerHTML='<div class="okhead"><div class="okico">✓</div><div><h3>신청했어요 · '+E(no)+'</h3><p>담당자에게 알림 메일이 갔어요 (샘플). 관리자 화면 ‘신청서 관리’에 바로 보여요.</p></div></div>'+rvHtml(rows);
+    $('rf').querySelector('.req-f').innerHTML='<span class="amsg ok" style="flex:1">접수 확인 메일을 보냈어요 (샘플)</span><a class="rbtn ghost" href="portal_sample_app.html#admin/requests">관리자 화면에서 보기</a><a class="rbtn primary" href="portal_sample.html" style="display:inline-flex;align-items:center;text-decoration:none">포털 홈</a>';
+    mine();};
+}
+function mine(){var l=P.loadRequests().filter(function(x){return x.name==='홍길동';});
+  $('mine').innerHTML=l.length?'<div class="tbl-wrap"><table><thead><tr><th>접수번호</th><th>접수일시</th><th>종류</th><th>요약</th><th>상태</th><th>처리 메모</th></tr></thead><tbody>'+l.map(function(x){var h=(x.history||[]).slice(-1)[0]||{};return'<tr><td class="no">'+E(x.no)+'</td><td class="dt">'+E(x.created.slice(5))+'</td><td><span class="kind-tag">'+E(P.KN[x.kind])+'</span></td><td class="sum">'+E(x.summary)+'</td><td>'+st(x.status)+'</td><td class="sum">'+E(h.memo||'')+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="count">아직 신청한 내역이 없어요. 위 신청서를 내면 여기에 쌓여요.</p>';}
+V.manual=function(){
+  M.innerHTML='<h1 class="vt">VPN 접속 매뉴얼</h1><p class="vsub">처음 한 번만 설정하면 돼요. 막히면 IT인프라팀(내선 0000)으로 연락 주세요.</p><div class="card"><div class="steps">'
+   +'<div class="step"><div><h4>VPN 계정 신청</h4><p>포털 홈 → 요청서 → VPN 계정 신청. 승인되면 결과 메일이 와요. 공용 계정은 없어요.</p></div></div>'
+   +'<div class="step"><div><h4>클라이언트 설치</h4><p>솔루션 설치파일 공유서버에서 VPN 클라이언트를 내려받아 설치해요.</p><div class="mock">drive.sample.com / 공용 / VPN / vpn-client-setup.exe</div></div></div>'
+   +'<div class="step"><div><h4>접속 정보 넣기</h4><p>게이트웨이 주소와 통합계정 아이디·비밀번호를 넣어요.</p><div class="mock">게이트웨이 : vpn.sample.com:8443<br>아이디     : gildong.hong (통합계정)<br>비밀번호   : 통합계정 비밀번호</div></div></div>'
+   +'<div class="step"><div><h4>접속 확인</h4><p>연결되면 IDC 서버로 접속해 보세요. 권한 그룹에 없는 대역은 막혀 있어요.</p><div class="mock">C:\\&gt; ping 10.0.100.21<br>Reply from 10.0.100.21: bytes=32 time=4ms TTL=63</div></div></div>'
+   +'<div class="step"><div><h4>기간과 반납</h4><p>사용 기간이 끝나기 7일 전에 메일로 알려 드려요. 연장은 포털에서 신청해요.</p></div></div></div></div>';
+};
+V.monitor=function(){
+  function sp(n,w){var s='';for(var i=0;i<40;i++)s+='<i style="height:'+(20+Math.round(Math.abs(Math.sin(i*0.4+n))*60+(w&&i>30?20:0)))+'%"></i>';return'<div class="spark'+(w?' warn':'')+'">'+s+'</div>';}
+  M.innerHTML='<h1 class="vt">서버 모니터링 · Grafana (샘플)</h1><p class="vsub">통합계정으로 로그인 · 보기 전용 권한. 장애 메일은 ‘서버 끊김’, ‘솔루션 다운’ 두 가지로만 보내요.</p>'
+   +'<div class="grid4"><div class="panel"><h4>서버·VM</h4><div class="big">105</div></div><div class="panel"><h4>정상</h4><div class="big" style="color:var(--s-done)">103</div></div><div class="panel"><h4>경고</h4><div class="big" style="color:var(--s-doing)">1</div></div><div class="panel"><h4>장애</h4><div class="big" style="color:var(--s-rej)">1</div></div></div>'
+   +'<div class="grid2"><div class="panel"><h4>IDC 전체 CPU 사용률 (24시간)</h4>'+sp(1)+'</div><div class="panel"><h4>SAMPLE-SRV-07 메모리 (경고)</h4>'+sp(2,1)+'</div><div class="panel"><h4>GPU 온도 · SAMPLE-GPU-01</h4>'+sp(3)+'</div><div class="panel"><h4>사무실 ↔ IDC IPsec 트래픽</h4>'+sp(4)+'</div></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>시각</th><th>서버</th><th>종류</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td class="dt">12-09 08:41</td><td>SAMPLE-SRV-13</td><td>서버 끊김</td><td class="sum">Zabbix agent 응답 없음 (12분)</td><td>'+st('장애').replace('st-장애','st-down')+'</td></tr><tr><td class="dt">12-09 07:15</td><td>SAMPLE-SRV-07</td><td>리소스</td><td class="sum">메모리 91% · Swap 사용</td><td>'+st('경고').replace('st-경고','st-warn')+'</td></tr><tr><td class="dt">12-08 22:03</td><td>chatbot-demo</td><td>솔루션 다운</td><td class="sum">8080 응답 없음 → 자동 재시작 후 복구</td><td>'+st('완료')+'</td></tr></tbody></table></div>';
+};
+V.drive=function(){
+  M.innerHTML='<h1 class="vt">솔루션 설치파일 공유서버 (샘플)</h1><p class="vsub">사내 드라이브 · 통합계정 로그인 · 본부별 권한</p><div class="bar"><div class="kinds"><button aria-pressed="true">공용</button><button aria-pressed="false">플랫폼개발본부</button><button aria-pressed="false">AI연구소</button><button aria-pressed="false">솔루션사업본부</button></div></div>'
+   +'<div class="tbl-wrap"><table class="files"><thead><tr><th>이름</th><th>크기</th><th>수정한 날</th><th>올린 사람</th></tr></thead><tbody>'+[['📁 VPN','-','2026-11-11','홍길동'],['📁 검색엔진 설치본','-','2026-10-30','김샘플'],['📁 형태소분석기','-','2026-10-28','이예시'],['📄 vpn-client-setup.exe','84 MB','2026-11-11','홍길동'],['📄 sample-engine-5.2.tar.gz','1.2 GB','2026-10-30','김샘플'],['📄 install-guide.pdf','3.4 MB','2026-10-30','김샘플'],['📄 license-sample.lic','2 KB','2026-10-02','박테스트']].map(function(r){return'<tr class="click"><td>'+E(r[0])+'</td><td class="dt">'+r[1]+'</td><td class="dt">'+r[2]+'</td><td>'+E(r[3])+'</td></tr>';}).join('')+'</tbody></table></div>';
+  M.querySelectorAll('tr.click').forEach(function(t){t.onclick=function(){toast('샘플 화면이라 파일은 열리지 않아요');};});
+};
+/* ── 관리자 ── */
+var rq={kind:'',status:'',q:''};
+function reqDetail(x){
+  var tl=(x.history||[]).slice().reverse().map(function(h){return'<li class="c-'+E(h.status)+'"><span class="when">'+E(h.at)+'</span> · <b>'+E(h.status)+'</b> · '+E(h.by)+(h.memo?'<span class="memo">'+E(h.memo)+'</span>':'')+'</li>';}).join('');
+  var body='<div class="sec"><h3>신청 내용</h3>'+rvHtml(x.rows||[])+'</div>'+(x.kind==='vm'?'<div class="sec"><h3>계정 정보 · 암호화 보관</h3>'+rvHtml([['서버 주소','10.0.100.87 (SSH 10087)'],['서버 계정','sampleuser'],['서버 비밀번호','●●●●●●●● (신청자만 포털에서 확인)']])+'</div>':'')+'<div class="sec"><h3>처리 이력</h3><ul class="tl">'+tl+'</ul></div>';
+  if(cur&&cur.no===x.no){$('dSt').innerHTML=st(x.status)+(x.handler?' <span style="color:var(--ink-mute);font-size:12px">· 처리자 '+E(x.handler)+'</span>':'');$('dBody').innerHTML=body;return;}
+  openD(x.no+' · '+x.created,FORMS[x.kind].t.replace(' 신청','')+' — '+x.name,st(x.status)+(x.handler?' <span style="color:var(--ink-mute);font-size:12px">· 처리자 '+E(x.handler)+'</span>':''),body,x);
+}
+function renderReqRows(){
+  var all=P.loadRequests(),today=new Date();today.setHours(0,0,0,0);
+  function dd(d){return d?Math.round((new Date(d+'T00:00:00')-today)/864e5):null;}
+  var c={open:0,new:0,week:0,exp:0};all.forEach(function(x){if(x.status==='접수'||x.status==='처리중')c.open++;if(x.status==='접수')c.new++;var d=dd(x.end);if(x.status==='완료'&&d!==null&&d>=0&&d<=7)c.exp++;if(new Date(x.created.replace(' ','T'))>new Date(Date.now()-7*864e5))c.week++;});
+  $('cOpen').textContent=c.open;$('cNew').textContent=c.new;$('cWeek').textContent=c.week;$('cExp').textContent=c.exp;$('cAll').textContent=all.length;
+  var l=all.filter(function(x){if(rq.kind&&x.kind!==rq.kind)return false;if(rq.status==='미처리'&&!(x.status==='접수'||x.status==='처리중'))return false;if(rq.status==='만료임박'){var d=dd(x.end);if(!(x.status==='완료'&&d!==null&&d>=0&&d<=7))return false;}else if(rq.status&&rq.status!=='미처리'&&x.status!==rq.status)return false;if(rq.q&&[x.no,x.name,x.dept,x.summary].join(' ').indexOf(rq.q)<0)return false;return true;});
+  $('count').textContent=l.length+'건';
+  $('rows').innerHTML=l.length?l.map(function(x){var d=dd(x.end),cls=x.status==='완료'&&d!==null?(d<0?' past':d<=7?' soon':''):'';return'<tr class="click'+(cur&&cur.no===x.no?' sel':'')+'" data-no="'+E(x.no)+'"><td class="no">'+E(x.no)+'</td><td class="dt">'+E(x.created.slice(5,16))+'</td><td><span class="kind-tag">'+E(P.KN[x.kind])+'</span></td><td class="who-c"><b>'+E(x.name)+'</b><small>'+E(x.dept)+'</small></td><td class="sum">'+E(x.summary)+'</td><td class="end'+cls+'">'+E(x.end||'—')+(cls===' soon'?' · D-'+d:cls===' past'?' · 지남':'')+'</td><td>'+st(x.status)+'</td><td>'+E(x.handler||'')+'</td></tr>';}).join(''):'<tr><td colspan="8" class="empty"><b>해당하는 신청서가 없어요</b></td></tr>';
+}
+V['admin/requests']=function(){
+  M.innerHTML='<div class="stats"><button class="stat warn" data-q="미처리"><small>미처리 (접수·처리중)</small><b id="cOpen">–</b></button><button class="stat new" data-q="접수"><small>새로 들어온 신청</small><b id="cNew">–</b></button><button class="stat" data-q=""><small>이번 주 접수</small><b id="cWeek">–</b></button><button class="stat warn" data-q="만료임박"><small>만료 임박 (7일 이내)</small><b id="cExp">–</b></button><button class="stat" data-q="" aria-pressed="true"><small>전체</small><b id="cAll">–</b></button></div>'
+   +'<div class="bar"><div class="kinds" id="kinds"><button data-k="" aria-pressed="true">전체</button><button data-k="account">통합계정</button><button data-k="firewall">방화벽</button><button data-k="vm">VM</button><button data-k="vpn">VPN</button></div><select id="fS"><option value="">모든 상태</option><option>미처리</option><option>접수</option><option>처리중</option><option>완료</option><option>반려</option><option>회수</option><option value="만료임박">만료 임박</option></select>'+search('번호·이름·부서 검색','fQ')+'<span class="sp"></span><span class="count" id="count"></span><button class="btn" id="csv">엑셀(CSV)</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>접수번호</th><th>접수일시</th><th>종류</th><th>신청자</th><th>요약</th><th>종료일</th><th>상태</th><th>처리자</th></tr></thead><tbody id="rows"></tbody></table></div>';
+  function press(sel,el){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});}
+  document.querySelectorAll('#kinds button').forEach(function(b){b.onclick=function(){rq.kind=b.dataset.k;press('#kinds button',b);renderReqRows();};});
+  document.querySelectorAll('.stats .stat').forEach(function(b){b.onclick=function(){rq.status=b.dataset.q;$('fS').value=rq.status;press('.stats .stat',b);renderReqRows();};});
+  $('fS').onchange=function(){rq.status=this.value;renderReqRows();};$('fQ').oninput=function(){rq.q=this.value.trim();renderReqRows();};
+  $('csv').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};
+  $('rows').onclick=function(e){var tr=e.target.closest('tr[data-no]');if(!tr)return;var x=P.loadRequests().filter(function(y){return y.no===tr.dataset.no;})[0];cur=null;reqDetail(x);renderReqRows();};
+  renderReqRows();
+};
+V['admin/logs']=function(){
+  var k='';
+  M.innerHTML='<div class="bar"><div class="kinds" id="lk">'+['','로그인·보안','관리자 작업','신청서','메일','IP'].map(function(x,i){return'<button data-k="'+x+'" aria-pressed="'+(i===0)+'">'+(x||'전체')+'</button>';}).join('')+'</div>'+search('이름·IP·내용 검색','lq')+'<span class="sp"></span><span class="count" id="lc"></span><button class="btn" id="csv">엑셀(CSV)</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>일시</th><th>분류</th><th>내용</th><th>누가</th><th>IP</th><th>결과</th></tr></thead><tbody id="lr"></tbody></table></div><p class="count">실패·차단은 빨간색으로 보여요. 로그는 업무 처리만으로 자동으로 쌓여요.</p>';
+  function r(){var q=$('lq').value.trim();var l=P.logs.filter(function(x){return(!k||x[1]===k)&&(!q||x.join(' ').indexOf(q)>=0);});$('lc').textContent=l.length+'건';
+    $('lr').innerHTML=l.map(function(x){return'<tr'+(x[5]==='fail'?' style="background:rgba(240,125,140,.06)"':'')+'><td class="dt">'+E(x[0])+'</td><td><span class="kind-tag">'+E(x[1])+'</span></td><td'+(x[5]==='fail'?' style="color:var(--s-rej)"':'')+'>'+E(x[2])+'</td><td>'+E(x[3])+'</td><td class="ip">'+E(x[4])+'</td><td>'+st(x[5]==='fail'?'실패':'성공').replace('st-실패','st-fail').replace('st-성공','st-ok')+'</td></tr>';}).join('');}
+  document.querySelectorAll('#lk button').forEach(function(b){b.onclick=function(){k=b.dataset.k;document.querySelectorAll('#lk button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});r();};});$('lq').oninput=r;$('csv').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};r();
+};
+V['admin/assets']=function(){
+  M.innerHTML='<div class="stats"><div class="stat"><small>도입</small><b>'+P.assets.filter(function(a){return a.type==='도입';}).length+'</b></div><div class="stat"><small>반출(회수)</small><b>'+P.assets.filter(function(a){return a.type==='반출(회수)';}).length+'</b></div><div class="stat"><small>폐기</small><b>'+P.assets.filter(function(a){return a.type==='폐기';}).length+'</b></div><div class="stat"><small>등록 장비</small><b>'+P.assets.reduce(function(s,a){return s+a.items.length;},0)+'</b></div><div class="stat"><small>이번 달</small><b>1</b></div></div>'
+   +'<div class="bar"><span class="count">도입·반출(회수)·폐기 확인서를 만들고 이력을 남겨요. 행을 누르면 확인서가 열려요.</span><span class="sp"></span><button class="btn primary" id="newq">+ 확인서 만들기</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>번호</th><th>구분</th><th>일시</th><th>장소</th><th>업체</th><th>장비 그룹</th><th>장비 수</th><th>사유</th></tr></thead><tbody id="ar">'+P.assets.map(function(a,i){return'<tr class="click" data-i="'+i+'"><td class="no">'+E(a.no)+'</td><td><span class="kind-tag">'+E(a.type)+'</span></td><td class="dt">'+E(a.date)+'</td><td>'+E(a.place)+'</td><td>'+E(a.vendor)+'</td><td>'+E(a.group)+'</td><td class="mono">'+a.items.length+'</td><td class="sum">'+E(a.reason)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  $('ar').onclick=function(e){var tr=e.target.closest('tr');if(!tr)return;var a=P.assets[+tr.dataset.i];
+    openD(a.no,a.type+' 확인서',st('완료'),'<div class="sec"><h3>확인서</h3>'+rvHtml([['일시',a.date],['장소',a.place],['업체',a.vendor],['업체 담당',a.who],['장비 그룹',a.group],['사유',a.reason]])+'</div><div class="sec"><h3>장비 목록</h3><div class="tbl-wrap"><table><thead><tr><th>No</th><th>구분</th><th>제조사 · 모델</th><th>장비 이름 · 자산번호</th><th>시리얼</th></tr></thead><tbody>'+a.items.map(function(it,i){return'<tr><td class="mono">'+(i+1)+'</td><td>'+E(it[0])+'</td><td>'+E(it[1])+'</td><td>'+E(it[2])+'</td><td class="ip">'+E(it[3])+'</td></tr>';}).join('')+'</tbody></table></div></div><div class="sec"><h3>서명</h3>'+rvHtml([['인계','홍길동 (IT인프라팀)'],['인수',a.who+' ('+a.vendor+')'],['확인','윤예시 (본부장)']])+'</div>');};
+  $('newq').onclick=function(){toast('샘플 화면이라 새 확인서는 만들지 않아요');};
+};
+V['admin/cleanup']=function(){
+  var l=P.cleanup,cnt=function(s){return l.filter(function(x){return x.status===s;}).length;},k='';
+  M.innerHTML='<div class="stats"><div class="stat"><small>대상</small><b>'+l.length+'</b></div><div class="stat"><small>계속 사용</small><b style="color:var(--s-done)">'+cnt('계속 사용')+'</b></div><div class="stat"><small>반납</small><b style="color:var(--s-back)">'+cnt('반납')+'</b></div><div class="stat warn"><small>미회신 → 본부장 이관</small><b>'+cnt('미회신')+'</b></div><div class="stat bad"><small>담당자 모름</small><b>'+cnt('담당자 모름')+'</b></div></div>'
+   +'<div class="bar"><div class="kinds" id="ck">'+['','계속 사용','반납','미회신','담당자 모름'].map(function(x,i){return'<button data-k="'+x+'" aria-pressed="'+(i===0)+'">'+(x||'전체')+'</button>';}).join('')+'</div>'+search('서버·담당자 검색','cq')+'<span class="sp"></span><button class="btn" id="remind">미회신자에게 안내 메일</button><button class="btn" id="csv">엑셀(CSV)</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>서버</th><th>주소</th><th>용도</th><th>담당</th><th>사용 여부</th><th>확인한 사람</th><th>확인일</th><th>메모</th></tr></thead><tbody id="cr"></tbody></table></div>';
+  function r(){var q=$('cq').value.trim();var f=l.filter(function(x){return(!k||x.status===k)&&(!q||[x.host,x.owner,x.ip].join(' ').indexOf(q)>=0);});
+    $('cr').innerHTML=f.map(function(x){return'<tr><td><b>'+E(x.host)+'</b></td><td class="ip">'+E(x.ip)+'</td><td class="sum">'+E(x.use)+'</td><td>'+E(x.owner)+'</td><td>'+st(x.status)+'</td><td>'+E(x.by)+'</td><td class="dt">'+E(x.at)+'</td><td class="sum">'+E(x.memo)+'</td></tr>';}).join('');}
+  document.querySelectorAll('#ck button').forEach(function(b){b.onclick=function(){k=b.dataset.k;document.querySelectorAll('#ck button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});r();};});$('cq').oninput=r;
+  $('remind').onclick=function(){toast('미회신 '+cnt('미회신')+'대 담당자에게 안내 메일을 보냈어요 (샘플)');};$('csv').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};r();
+};
+V['admin/officeip']=function(){
+  var l=P.seats.filter(function(s){return s.ip;}).slice(0,40);
+  M.innerHTML='<div class="stats"><div class="stat"><small>사무실 고정 IP</small><b>'+P.seats.filter(function(s){return s.ip;}).length+'</b></div><div class="stat new"><small>신규 신청</small><b>2</b></div><div class="stat warn"><small>변경·추가 신청</small><b>1</b></div><div class="stat bad"><small>장부와 다름</small><b>2</b></div><div class="stat"><small>반납 대기</small><b>1</b></div></div>'
+   +'<div class="card"><h3>처리할 IP 신청</h3><div class="tbl-wrap"><table><thead><tr><th>신청</th><th>사용자</th><th>자리</th><th>지금 IP</th><th>새 IP</th><th>상태</th><th></th></tr></thead><tbody>'
+   +[['신규 신청','신입샘플','3층 301호 7번','-','10.20.1.130','필요'],['신규 신청','인턴샘플','4층 401호 14번','-','10.20.3.131','필요'],['변경 신청','조샘플','3층 302호 3번','10.20.2.111','10.20.2.120','처리중'],['반납','퇴사샘플','4층 401호 7번','10.20.3.107','-','필요']].map(function(r){return'<tr><td><span class="kind-tag">'+r[0]+'</span></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="ip">'+r[3]+'</td><td class="ip">'+r[4]+'</td><td>'+st(r[5])+'</td><td><button class="btn" onclick="this.outerHTML=\'<span class=&quot;st st-완료&quot;>완료</span>\'">처리 완료</button></td></tr>';}).join('')+'</tbody></table></div></div>'
+   +'<div class="bar">'+search('이름·IP·자리 검색','oq')+'<span class="sp"></span><button class="btn" id="csv">엑셀 장부(CSV)</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>IP</th><th>사용자</th><th>자리</th><th>PC</th><th>배정 방식</th><th>기간</th><th>상태</th></tr></thead><tbody id="or"></tbody></table></div>';
+  function r(){var q=$('oq').value.trim();$('or').innerHTML=l.filter(function(s){return!q||[s.ip,s.name,s.floor].join(' ').indexOf(q)>=0;}).map(function(s,i){return'<tr><td class="ip">'+E(s.ip)+'</td><td>'+E(s.name)+'</td><td>'+E(s.floor+' '+s.no+'번')+'</td><td class="dt">'+E(s.pc)+'</td><td>'+(i%5===0?'엑셀 장부':'포털 배정')+'</td><td>상시 사용</td><td>'+(i===3||i===11?st('다름'):st('사용중').replace('사용중','사용 중'))+'</td></tr>';}).join('');}
+  $('oq').oninput=r;$('csv').onclick=function(){toast('샘플 화면이라 파일은 내려받지 않아요');};r();
+};
+V['admin/domains']=function(){
+  M.innerHTML='<div class="bar"><span class="count">DNS 도메인과 연결된 IP·용도를 장부로 관리해요. VM 신청서의 도메인은 처리되면 자동으로 추가돼요.</span><span class="sp"></span><input class="fi" id="nd" placeholder="새 도메인 (예: test.sample.com)" style="max-width:260px;min-height:38px"><button class="btn primary" id="add">+ 추가</button></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>도메인</th><th>IP</th><th>용도</th><th>부서</th><th>상태</th><th></th></tr></thead><tbody id="dr"></tbody></table></div>';
+  function r(){$('dr').innerHTML=P.domains.map(function(d,i){return'<tr><td class="ip"><b style="color:var(--ink)">'+E(d[0])+'</b></td><td class="ip">'+E(d[1])+'</td><td>'+E(d[2])+'</td><td>'+E(d[3])+'</td><td>'+st(d[4])+'</td><td><button class="btn danger" data-i="'+i+'">빼기</button></td></tr>';}).join('');
+    $('dr').querySelectorAll('button').forEach(function(b){b.onclick=function(){var d=P.domains.splice(+b.dataset.i,1)[0];r();toast(d[0]+' 장부에서 뺐어요 (샘플)');};});}
+  $('add').onclick=function(){var v=$('nd').value.trim();if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v)){toast('도메인 형식을 확인해 주세요');return;}P.domains.unshift([v,'10.0.100.'+(50+P.domains.length),'관리자가 등록한 도메인','IT인프라팀','필요']);$('nd').value='';r();toast(v+' 추가했어요 (샘플)');};r();
+};
+V['admin/extvpn']=function(){
+  M.innerHTML='<div class="stats"><div class="stat"><small>사용 중</small><b style="color:var(--s-done)">1</b></div><div class="stat warn"><small>만료 임박</small><b>1</b></div><div class="stat bad"><small>만료 · 비활성화 필요</small><b>1</b></div><div class="stat"><small>비활성화됨</small><b>1</b></div><div class="stat"><small>최대 기간</small><b style="font-size:18px">6개월</b></div></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>접수번호</th><th>고객사</th><th>접속자</th><th>사용 기간</th><th>상태</th><th>책임 직원</th><th></th></tr></thead><tbody id="er">'+P.extvpn.map(function(x,i){return'<tr class="click" data-i="'+i+'"><td class="no">'+E(x[0])+'</td><td>'+E(x[1])+'</td><td class="ip">'+E(x[2])+'</td><td class="dt">'+E(x[3])+'</td><td>'+st(x[4])+'</td><td>'+E(x[5])+'</td><td><button class="btn">'+(x[4]==='비활성화됨'?'기록 보기':x[4].indexOf('만료')===0?'비활성화':'안내 링크')+'</button></td></tr>';}).join('')+'</tbody></table></div><p class="count">고객사에는 계정 안내 링크와 열람 코드를 따로 전달해요. 코드를 여러 번 틀리면 링크가 잠겨요.</p>';
+  $('er').onclick=function(e){var tr=e.target.closest('tr');if(!tr)return;var x=P.extvpn[+tr.dataset.i];openD(x[0],x[1]+' 외부 접속',st(x[4]),'<div class="sec"><h3>계정</h3>'+rvHtml([['고객사',x[1]],['접속자',x[2]],['접속 허용','IDC 10.0.100.35 (PoC 서버)만'],['사용 기간',x[3]],['책임 직원',x[5]]])+'</div><div class="sec"><h3>계정 안내 링크</h3>'+rvHtml([['안내 링크','https://portal.sample.com/vpn-ext/Ab3dEf…(샘플)'],['링크 열람 기간','7일'],['열람 코드','●●●●●● (따로 전달)']])+'</div><div class="sec"><h3>기록</h3><ul class="tl"><li class="c-완료"><span class="when">2026-11-05 15:40</span> · 외부 VPN 열람 코드 만듦 · 홍길동</li><li class="c-접수"><span class="when">2026-11-05 16:02</span> · 외부 VPN 안내 링크 열림 · 고객사</li></ul></div>');};
+};
+V['admin/admins']=function(){
+  M.innerHTML='<div class="card"><h3>관리자 (infra-admin)</h3><p class="count" style="margin:0 0 12px">관리자만 신청서 처리·로그·장부 수정을 할 수 있어요. 넣고 빼는 것도 로그에 남아요.</p><div class="tbl-wrap"><table><thead><tr><th>아이디</th><th>이름</th><th>부서</th><th>추가한 날</th><th>추가한 사람</th><th></th></tr></thead><tbody id="mr"></tbody></table></div>'
+   +'<div class="bar" style="margin-top:12px"><input class="fi" id="na" placeholder="통합계정 아이디 (예: yesi.lee)" style="max-width:280px;min-height:38px"><button class="btn primary" id="add">+ 관리자 추가</button></div></div>';
+  function r(){$('mr').innerHTML=P.admins.map(function(a,i){return'<tr><td class="ip">'+E(a[0])+'</td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td><td class="dt">'+E(a[3])+'</td><td>'+E(a[4])+'</td><td>'+(i?'<button class="btn danger" data-i="'+i+'">빼기</button>':'<span class="count">나</span>')+'</td></tr>';}).join('');
+    $('mr').querySelectorAll('button').forEach(function(b){b.onclick=function(){P.admins.splice(+b.dataset.i,1);r();toast('관리자에서 뺐어요 (샘플)');};});}
+  $('add').onclick=function(){var v=$('na').value.trim();if(!/^[a-z][a-z0-9._-]{2,}$/.test(v)){toast('아이디가 올바르지 않아요');return;}P.admins.push([v,'샘플사용자','기술지원팀',nowStr().slice(0,10),'홍길동']);$('na').value='';r();toast(v+' 관리자 추가 (샘플)');};r();
+};
+
+/* 라우팅 */
+var TITLES={rack:'랙 레이아웃',srv:'서버 목록',ip:'IP 대역',map:'층별 배치도',myip:'내 사무실 IP',manual:'매뉴얼',monitor:'서버 모니터링',drive:'설치파일 공유서버'};
+var view='';
+function route(){
+  closeD();
+  var h=decodeURIComponent(location.hash.slice(1))||'rack';view=h;
+  var adm=h.indexOf('admin')===0;
+  if(h==='admin')h=view='admin/requests';
+  $('badge').hidden=!adm;$('tabs').hidden=!adm;
+  if(adm){$('tabs').innerHTML=ADMIN_TABS.map(function(t){return'<a href="#admin/'+t[0]+'" class="'+(h==='admin/'+t[0]?'on':'')+'">'+t[1]+'</a>';}).join('');
+    $('ptitle').textContent=(ADMIN_TABS.filter(function(t){return'admin/'+t[0]===h;})[0]||['','관리자'])[1];}
+  if(h.indexOf('req-')===0){var k=h.slice(4);$('ptitle').textContent='요청서 · '+FORMS[k].t;reqView(k);}
+  else if(h.indexOf('manual')===0){$('ptitle').textContent='매뉴얼';V.manual();}
+  else if(V[h]){if(!adm)$('ptitle').textContent=(['rack','srv','ip'].indexOf(h)>=0?siteName+' · ':'')+(TITLES[h]||'');V[h]();}
+  else{$('ptitle').textContent='랙 레이아웃';V.rack();}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
