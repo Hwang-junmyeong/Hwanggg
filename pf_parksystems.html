@@ -1220,15 +1220,13 @@
             --np-ink:linear-gradient(90deg,#e9b565,#e9b565); --text-main:#f3f6f9; --text-body:#d5dee7; --text-sub:#a3b2c1; }
         body { padding-top: 0; }
         .container { max-width: 1180px; }
-        .pk-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 32px; align-items: center; padding: 56px 0 28px; margin: 0; border: 0; }
+        .pk-hero { display: flex; align-items: center; min-height: min(78vh, 760px); min-height: min(78svh, 760px); padding: 48px 0; margin: 0; border: 0; }
+        .pk-copy { max-width: 560px; }
         .pk-for { color: var(--warn); font-weight: 700; font-size: 1.02rem; margin-bottom: 14px; }
         .pk-hero h1 { display: block; font-size: 4.2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; text-shadow: none; }
         .pk-lead { font-size: 1.08rem; line-height: 1.85; color: var(--text-body); margin-top: 22px; max-width: 34em; }
-        .pk-hero .np-nav a { background: transparent; }
-        .pk-scan { margin: 0; min-width: 0; }
-        .pk-scan canvas { display: block; width: 100%; aspect-ratio: 16/11; }
-        .pk-scan figcaption { font-size: .84rem; line-height: 1.65; color: var(--text-sub); padding: 0 8px; }
-        .pk-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 64px; }
+        .pk-hero .np-nav a { background: rgba(11,17,24,.55); }
+        .pk-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 64px; background: rgba(11,17,24,.72); }
         .pk-facts div { padding: 18px 20px; border-left: 1px solid var(--line-soft); }
         .pk-facts div:first-child { border-left: 0; padding-left: 0; }
         .pk-facts dt { font-size: .82rem; color: var(--text-sub); }
@@ -1254,7 +1252,7 @@
         .pk-plan li::before { content: counter(p); color: var(--warn); font-weight: 800; }
         .pk-plan li span { color: var(--text-body); font-size: .96rem; }
         @media (max-width: 900px) {
-            .pk-hero { grid-template-columns: 1fr; padding-top: 36px; gap: 20px; }
+            .pk-hero { align-items: flex-start; min-height: 100vh; min-height: 100svh; padding: 36px 0 0; }
             .pk-hero h1 { font-size: 3rem; }
             .pk-facts { grid-template-columns: 1fr 1fr; margin-bottom: 48px; }
             .pk-facts div { padding: 14px 12px; } .pk-facts div:nth-child(odd) { border-left: 0; padding-left: 0; } .pk-facts dd { font-size: 1.15rem; }
@@ -1263,9 +1261,29 @@
             .fr { grid-template-columns: 1fr 16px; gap: 2px 10px; } .fr span { grid-column: 1; } button.fr::after { grid-column: 2; grid-row: 1; }
             .pk-plan li { grid-template-columns: 24px 1fr; } .pk-plan li span { grid-column: 2; }
         }
+
+        /* ---------- 행성 배경 ---------- */
+        .bg-stage { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; }
+        .bg-move { position: absolute; inset: 0; transform-origin: 70% 55%; animation: pk-drift 38s ease-in-out infinite alternate; }
+        .bg-stage.rest .bg-move { animation-play-state: paused; }
+        @keyframes pk-drift { from { transform: scale(1) translateY(0); } to { transform: scale(1.055) translateY(-1.2%); } }
+        #bgPhoto { position: absolute; max-width: none; display: block;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+        #bgFx { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .bg-read { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,17,24,.94) 0, rgba(11,17,24,.80) 30%, rgba(11,17,24,.12) 58%, transparent 75%), linear-gradient(0deg, #0b1118 0, transparent 26%); }
+        @media (max-width: 900px) {
+            .bg-move { transform-origin: 50% 75%; }
+            #bgPhoto { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+            .bg-read { background: linear-gradient(180deg, #0b1118 0, rgba(11,17,24,.75) 42%, transparent 62%), linear-gradient(0deg, #0b1118 0, transparent 12%); }
+        }
+        @media (prefers-reduced-motion: reduce) { .bg-move { animation: none; } }
 </style>
 </head>
 <body>
+<div class="bg-stage" id="bgStage" aria-hidden="true">
+    <div class="bg-move"><img id="bgPhoto" alt="" src="bg-globe-v2.webp" fetchpriority="high"><canvas id="bgFx"></canvas></div>
+    <div class="bg-read"></div>
+</div>
 <div class="container">
 
     <header class="pk-hero">
@@ -1277,10 +1295,6 @@
                 <a href="#fit">자격요건</a><a href="#s1">담당업무</a><a href="#s2">업무 자동화</a><a href="#s0">경력 여정</a><a href="#s4">일하는 방식</a>
             </nav>
         </div>
-        <figure class="pk-scan">
-            <canvas id="afm" role="img" aria-label="탐침이 표면을 한 줄씩 훑으며 봉우리 105개가 있는 지형을 그리는 그림"></canvas>
-            <figcaption>봉우리 105개는 제가 직접 접속해 확인한 서버 33대와 VM 72대입니다. 원자현미경이 표면을 한 줄씩 훑듯, 한 대씩 확인해 자산대장을 다시 만들었습니다.</figcaption>
-        </figure>
     </header>
 
     <dl class="pk-facts">
@@ -2253,73 +2267,56 @@
 </div>
 
 <script>
-/* 원자현미경 스캔 그림: 봉우리 105개 = 서버 33대 + VM 72대 */
+/* 행성 배경: 사진 속 궤도·빛줄기·불빛 위치에 맞춘 움직임 */
 (function () {
-    const cv = document.getElementById('afm'); if (!cv) return;
+    const stage = document.getElementById('bgStage'), img = document.getElementById('bgPhoto'), cv = document.getElementById('bgFx');
+    if (!stage) return;
     const g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const NX = 150, NY = 96, bumps = [];
-    for (let i = 0; i < 105; i++) {           /* 15 x 7 격자를 조금씩 흔들어 배치 */
-        const gx = i % 15, gy = Math.floor(i / 15);
-        bumps.push({ x: (gx + .5 + (rnd() - .5) * .42) / 15, y: (gy + .5 + (rnd() - .5) * .42) / 7, tall: false });
-    }
-    const idx = [...bumps.keys()]; for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    idx.slice(0, 33).forEach(i => bumps[i].tall = true);
-    const Z = new Float32Array(NX * NY);
-    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
-        const x = i / (NX - 1), y = j / (NY - 1); let z = .05 + .035 * Math.sin(x * 7 + y * 3);
-        for (const b of bumps) { const dx = (x - b.x) * 15, dy = (y - b.y) * 7, d = dx * dx + dy * dy; if (d < 1.2) z += (b.tall ? .95 : .42) * Math.exp(-d * 9); }
-        Z[j * NX + i] = Math.min(z, 1);
-    }
-    const RAMP = [[34, 20, 18], [104, 48, 26], [184, 105, 58], [233, 181, 101], [255, 240, 205]];
-    const col = z => { const t = Math.min(.999, Math.max(0, z)) * 4, k = Math.floor(t), f = t - k, a = RAMP[k], b = RAMP[k + 1]; return `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * f)).join()})`; };
-    let W, H, s, base;
-    const P = (i, j, z) => { const u = i / (NX - 1) - .5, v = j / (NY - 1) - .5; return [W * .5 + (u * .72 - v * .24) * W, H * .60 + (u * .13 + v * .52) * H - z * H * .135]; };
-    let row = 0;
-    function line(c, j) {                      /* 스캔 한 줄 = 띠 하나 */
-        if (j < 1) return;
-        for (let i = 0; i < NX - 1; i++) {
-            const a = Z[(j - 1) * NX + i], b = Z[(j - 1) * NX + i + 1], d = Z[j * NX + i + 1], e = Z[j * NX + i];
-            const p = P(i, j - 1, a), q = P(i + 1, j - 1, b), r = P(i + 1, j, d), t = P(i, j, e);
-            const shade = (e - d) * .9;
-            c.fillStyle = c.strokeStyle = col((a + b + d + e) / 4 * .92 + .1 + shade * .5);
-            c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.lineTo(...r); c.lineTo(...t); c.closePath(); c.fill(); c.lineWidth = .6; c.stroke();
-        }
-    }
+    const RATIO = 2660 / 3547;
+    let W, H, w, h, ox, oy, raf = 0, dim = 0;
+    const X = x => ox + x * w, Y = y => oy + y * h;
+    /* 사진 기준 비율 좌표 */
+    const RINGS = [{ rx: .386, ry: .227, cy: .595, v: .16, ph: 0, c: '205,232,255', a: .95 }, { rx: .386, ry: .227, cy: .595, v: .16, ph: 3.3, c: '140,205,240', a: .6 }, { rx: .318, ry: .150, cy: .600, v: -.22, ph: 1.6, c: '255,186,104', a: .9 }];
+    const FLOW = [[.272, .696], [.364, .655], [.455, .617], [.545, .591], [.636, .568], [.727, .552], [.79, .553]];
+    const LIGHTS = [[.316, .336, 'b'], [.176, .455, 'b'], [.592, .504, 'b'], [.131, .791, 'b'], [.803, .451, 'b'], [.852, .464, 'b'], [.889, .431, 'b'], [.782, .598, 'b'], [.975, .398, 'b'], [.796, .226, 'b'], [.566, .69, 'o'], [.155, .294, 'o'], [.908, .218, 'o'], [.51, .934, 'o'], [.205, .188, 'b'], [.297, .651, 'b']]
+        .map((l, i) => ({ x: l[0], y: l[1], c: l[2] === 'b' ? '130,225,255' : '255,176,96', v: .5 + (i * 7 % 5) * .13, ph: i * 1.9 }));
+
     function size() {
-        const r = cv.getBoundingClientRect(); s = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
-        cv.width = W * s; cv.height = H * s; base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
-        const b = base.getContext('2d'); b.scale(s, s); for (let j = 1; j <= Math.floor(row); j++) line(b, j);
+        W = innerWidth; H = stage.clientHeight; const s = Math.min(devicePixelRatio || 1, 1.75);
+        if (W > 900) { w = Math.max(W * .86, H * 1.15); h = w * RATIO; ox = W * .725 - w * .5; oy = H * .55 - h * .56; }
+        else { w = Math.max(W * 1.25, 660); h = w * RATIO; ox = W * .5 - w * .5; oy = H - h * .90; }
+        img.style.cssText = `width:${w}px;height:${h}px;left:${ox}px;top:${oy}px`;
+        cv.width = W * s; cv.height = H * s; g.setTransform(s, 0, 0, s, 0, 0);
     }
-    function paint(tipX) {
-        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
-        g.setTransform(s, 0, 0, s, 0, 0);
-        g.strokeStyle = 'rgba(140,200,239,.28)'; g.lineWidth = 1; g.beginPath();
-        [[0, 0], [NX - 1, 0], [NX - 1, NY - 1], [0, NY - 1], [0, 0]].forEach((p, k) => g[k ? 'lineTo' : 'moveTo'](...P(p[0], p[1], 0))); g.stroke();
-        g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0); g.setTransform(s, 0, 0, s, 0, 0);
-        if (tipX == null) return;
-        const j = Math.min(NY - 1, Math.floor(row)), i = Math.round(tipX * (NX - 1)), [x, y] = P(i, j, Z[j * NX + i]);
-        const k = W / 560;
-        g.fillStyle = '#c4e2f6'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 7 * k, y - 20 * k); g.lineTo(x + 7 * k, y - 20 * k); g.closePath(); g.fill();
-        g.fillStyle = '#5f87a6'; g.beginPath(); g.moveTo(x - 11 * k, y - 20 * k); g.lineTo(x + 12 * k, y - 20 * k); g.lineTo(x + 104 * k, y - 50 * k); g.lineTo(x + 100 * k, y - 57 * k); g.closePath(); g.fill();
+    function glow(x, y, r, c, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(.25, `rgba(${c},${a * .45})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    function ring(o, t) {
+        const N = 56, len = 1.15, dir = Math.sign(o.v), head = t * o.v + o.ph; let p = null;
+        g.lineCap = 'round';
+        for (let i = 0; i <= N; i++) {
+            const k = i / N, th = head - dir * len * (1 - k), sn = Math.sin(th), x = X(.5 + Math.cos(th) * o.rx), y = Y(o.cy + sn * o.ry);
+            const f = Math.min(1, Math.max(0, (sn + .12) * 2.6));       /* 행성 뒤로 돌아가면 사라짐 */
+            if (p && f > 0) { g.strokeStyle = `rgba(${o.c},${(k * k * o.a * f).toFixed(3)})`; g.lineWidth = .5 + k * 1.9; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(x, y); g.stroke(); }
+            p = [x, y, f];
+        }
+        if (p[2] > 0) glow(p[0], p[1], w * .016, o.c, o.a * p[2]);
     }
-    size();
-    if (still) { row = NY - 1; size(); paint(null); }
-    else {
-        const T = 9000; let t0 = null, on = false;
-        const step = now => {
-            if (!on) return; if (t0 == null) t0 = now - row / (NY - 1) * T;
-            const nr = Math.min(NY - 1, (now - t0) / T * (NY - 1)), b = base.getContext('2d');
-            for (let j = Math.floor(row) + 1; j <= Math.floor(nr); j++) line(b, j);
-            row = nr; const ph = (now - t0) / 700, tx = 1 - Math.abs((ph % 2) - 1);
-            if (row >= NY - 1) { paint(null); on = false; return; }
-            paint(tx); requestAnimationFrame(step);
-        };
-        const go = v => { if (v && !on && row < NY - 1) { on = true; t0 = null; requestAnimationFrame(step); } else if (!v) on = false; };
-        new IntersectionObserver(e => go(e[0].isIntersecting && !document.hidden)).observe(cv);
-        document.addEventListener('visibilitychange', () => go(!document.hidden));
+    function along(u) { const q = u * (FLOW.length - 1), i = Math.min(FLOW.length - 2, Math.floor(q)), f = q - i; return [X(FLOW[i][0] + (FLOW[i + 1][0] - FLOW[i][0]) * f), Y(FLOW[i][1] + (FLOW[i + 1][1] - FLOW[i][1]) * f)]; }
+    function frame(ms) {
+        const t = ms / 1000; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+        for (const l of LIGHTS) { const s = .5 + .5 * Math.sin(t * l.v * 1.6 + l.ph); glow(X(l.x), Y(l.y), w * (.012 + .014 * s), l.c, .12 + .5 * s * s); }
+        for (let i = 0; i < 4; i++) { const u = (t * .075 + i / 4) % 1, a = Math.sin(u * Math.PI); for (let k = 0; k < 9; k++) { const v = u - k * .012; if (v > 0) { const [x, y] = along(v); glow(x, y, w * (.009 - k * .0006), '255,190,110', a * .55 * (1 - k / 9)); } } }
+        RINGS.forEach(o => ring(o, t));
+        const k = (t % 11) / 11, a = Math.sin(Math.min(1, k * 1.8) * Math.PI);    /* 돔 유리면을 지나는 빛 */
+        if (k < .55) { const m = Math.PI * (1.08 + k * 1.55); g.beginPath(); g.ellipse(X(.513), Y(.57), .297 * w, .262 * h, 0, m - .2, m + .2); g.strokeStyle = `rgba(215,238,255,${(a * .16).toFixed(3)})`; g.lineWidth = w * .009; g.stroke(); g.strokeStyle = `rgba(240,248,255,${(a * .6).toFixed(3)})`; g.lineWidth = 1.4; g.stroke(); }
+        g.globalCompositeOperation = 'source-over';
     }
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (row >= NY - 1) paint(null); }, 120); });
+    const loop = ms => { frame(ms); raf = requestAnimationFrame(loop); };
+    function run() { const on = !still && !document.hidden && dim < 1; stage.classList.toggle('rest', !on); if (on && !raf) raf = requestAnimationFrame(loop); if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function scroll() { dim = Math.min(1, scrollY / (H * .85)); stage.style.opacity = (1 - dim * .86).toFixed(3); run(); }
+    size(); frame(4000); scroll();
+    let pw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== pw || innerWidth > 900) { pw = innerWidth; size(); if (!raf) frame(4000); scroll(); } }, 120); });
+    addEventListener('scroll', scroll, { passive: true });
+    document.addEventListener('visibilitychange', run);
 })();
 </script>
 <script>
